@@ -1,0 +1,56 @@
+﻿using ECommerce.Application.Data;
+using ECommerce.Domain.Models;
+using Microsoft.EntityFrameworkCore;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace ECommerce.Application.Repositories {
+    public class OrderRepository {
+        private readonly AppDBContext _db;
+
+        public OrderRepository(AppDBContext db) {
+            _db = db;
+        }
+
+        // --- ORDER OPERATIONS ---
+        public async Task AddOrderAsync(Order order) {
+            await _db.Orders.AddAsync(order);
+            await _db.SaveChangesAsync();
+        }
+
+        public async Task<Order?> GetOrderByIdAsync(int orderId) {
+            return await _db.Orders
+                            .Include(o => o.OrderItems)
+                            .ThenInclude(oi => oi.Product)
+                            .Include(o => o.OrderStatus)
+                            .FirstOrDefaultAsync(o => o.Id == orderId);
+        }
+
+        public async Task<List<Order>> GetAllOrdersAsync(int userId) {
+            return await _db.Orders
+                            .Include(o => o.OrderItems)
+                            .ThenInclude(oi => oi.Product)
+                            .Include(o => o.OrderStatus)
+                            .Where(o => o.UserId == userId)
+                            .ToListAsync();
+        }
+
+        // --- ORDER ITEM OPERATIONS ---
+        public async Task<OrderItem?> GetOrderItemByIdAsync(int orderItemId) {
+            return await _db.OrderItems
+                            .Include(oi => oi.Product)
+                            .FirstOrDefaultAsync(oi => oi.Id == orderItemId);
+        }
+
+        public async Task AddOrderItemAsync(OrderItem orderItem) {
+            await _db.OrderItems.AddAsync(orderItem);
+            await _db.SaveChangesAsync();
+        }
+
+        public async Task SaveOrderAsync(Order order) {
+            _db.Orders.Update(order);
+            await _db.SaveChangesAsync();
+        }
+    }
+}

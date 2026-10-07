@@ -1,0 +1,87 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\GanjiAdithya\\source\\repos\\ECommerce Backend\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{F57E33FB-CDB3-6F39-453C-B2F68A5DC768}|ECommerce.API\\ECommerce.API.csproj|c:\\users\\ganjiadithya\\source\\repos\\ecommerce backend\\ecommerce.api\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F57E33FB-CDB3-6F39-453C-B2F68A5DC768}|ECommerce.API\\ECommerce.API.csproj|solutionrelative:ecommerce.api\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FD4C1BBB-E0EB-4FDD-E1E3-C842D826F36B}|ECommerce.Application\\ECommerce.Application.csproj|c:\\users\\ganjiadithya\\source\\repos\\ecommerce backend\\ecommerce.application\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FD4C1BBB-E0EB-4FDD-E1E3-C842D826F36B}|ECommerce.Application\\ECommerce.Application.csproj|solutionrelative:ecommerce.application\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F57E33FB-CDB3-6F39-453C-B2F68A5DC768}|ECommerce.API\\ECommerce.API.csproj|c:\\users\\ganjiadithya\\source\\repos\\ecommerce backend\\ecommerce.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F57E33FB-CDB3-6F39-453C-B2F68A5DC768}|ECommerce.API\\ECommerce.API.csproj|solutionrelative:ecommerce.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FD4C1BBB-E0EB-4FDD-E1E3-C842D826F36B}|ECommerce.Application\\ECommerce.Application.csproj|c:\\users\\ganjiadithya\\source\\repos\\ecommerce backend\\ecommerce.application\\services\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FD4C1BBB-E0EB-4FDD-E1E3-C842D826F36B}|ECommerce.Application\\ECommerce.Application.csproj|solutionrelative:ecommerce.application\\services\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "AppDBContext.cs",
+              "DocumentMoniker": "C:\\Users\\GanjiAdithya\\source\\repos\\ECommerce Backend\\ECommerce.Application\\Data\\AppDBContext.cs",
+              "RelativeDocumentMoniker": "ECommerce.Application\\Data\\AppDBContext.cs",
+              "ToolTip": "C:\\Users\\GanjiAdithya\\source\\repos\\ECommerce Backend\\ECommerce.Application\\Data\\AppDBContext.cs",
+              "RelativeToolTip": "ECommerce.Application\\Data\\AppDBContext.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAA5wCwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-06T09:27:31.369Z",
+              "IsPinned": true
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\GanjiAdithya\\source\\repos\\ECommerce Backend\\ECommerce.API\\Program.cs",
+              "RelativeDocumentMoniker": "ECommerce.API\\Program.cs",
+              "ToolTip": "C:\\Users\\GanjiAdithya\\source\\repos\\ECommerce Backend\\ECommerce.API\\Program.cs",
+              "RelativeToolTip": "ECommerce.API\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAHMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-06T04:04:41.586Z",
+              "IsPinned": true
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "UserController.cs",
+              "DocumentMoniker": "C:\\Users\\GanjiAdithya\\source\\repos\\ECommerce Backend\\ECommerce.API\\Controllers\\UserController.cs",
+              "RelativeDocumentMoniker": "ECommerce.API\\Controllers\\UserController.cs",
+              "ToolTip": "C:\\Users\\GanjiAdithya\\source\\repos\\ECommerce Backend\\ECommerce.API\\Controllers\\UserController.cs",
+              "RelativeToolTip": "ECommerce.API\\Controllers\\UserController.cs",
+              "ViewState": "AgIAAD0AAAAAAAAAAAAAAEMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-07T03:44:50.345Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "UserService.cs",
+              "DocumentMoniker": "C:\\Users\\GanjiAdithya\\source\\repos\\ECommerce Backend\\ECommerce.Application\\Services\\UserService.cs",
+              "RelativeDocumentMoniker": "ECommerce.Application\\Services\\UserService.cs",
+              "ToolTip": "C:\\Users\\GanjiAdithya\\source\\repos\\ECommerce Backend\\ECommerce.Application\\Services\\UserService.cs",
+              "RelativeToolTip": "ECommerce.Application\\Services\\UserService.cs",
+              "ViewState": "AgIAAD0AAAAAAAAAAAA9wGkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-07T03:45:43.163Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

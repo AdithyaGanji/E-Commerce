@@ -1,0 +1,109 @@
+﻿using AutoMapper;
+using ECommerce.Application.DTOs.Products;
+using ECommerce.Application.Services;
+using ECommerce.Domain.Models;
+using Microsoft.AspNetCore.Mvc;
+
+namespace ECommerce.API.Controllers {
+    [ApiController]
+    [Route("api/products")]
+    public class ProductController : ControllerBase {
+        private readonly ProductService _service;
+        private readonly IMapper _mapper;
+
+        public ProductController(ProductService service, IMapper mapper) {
+            _service = service;
+            _mapper = mapper;
+        }
+
+        [HttpGet]
+        public async Task<ActionResult<IEnumerable<ProductDTO>>> GetAllProducts() {
+            try {
+                var products = await _service.GetAllProductsAsync();
+                var productDTOs = _mapper.Map<IEnumerable<ProductDTO>>(products);
+
+                return Ok(productDTOs);
+            } catch (Exception ex) {
+                return StatusCode(500, $"An error occurred while retrieving products: {ex.Message}");
+            }
+        }
+
+        [HttpGet("{id}")]
+        public async Task<ActionResult<ProductDTO>> GetProductById(int id) {
+            try {
+                if (id <= 0)
+                    return BadRequest("Invalid product ID.");
+
+                var product = await _service.GetProductByIdAsync(id);
+                if (product == null) {
+                    return NotFound($"Product with ID {id} was not found.");
+                }
+
+                var productDTO = _mapper.Map<ProductDTO>(product);
+                return Ok(productDTO);
+            } catch (Exception ex) {
+                return StatusCode(500, $"An error occurred while retrieving the product: {ex.Message}");
+            }
+        }
+
+        [HttpPost]
+        public async Task<ActionResult<ProductDTO>> AddProduct([FromBody] ProductCreateDTO productCreateDTO) {
+            try {
+                if (productCreateDTO == null) {
+                    return BadRequest("Product data is required.");
+                }
+
+                var product = _mapper.Map<Product>(productCreateDTO);
+                await _service.AddProductAsync(product);
+
+                var productWithCategory = await _service.GetProductByIdAsync(product.Id);
+
+                var productDTO = _mapper.Map<ProductDTO>(productWithCategory);
+                return StatusCode(201, productDTO);
+            } catch (Exception ex) {
+                return StatusCode(500, $"An error occurred while adding the product: {ex.Message}");
+            }
+        }
+
+        [HttpPut("{id}")]
+        public async Task<ActionResult<ProductDTO>> UpdateProduct(int id, [FromBody] ProductUpdateDTO productUpdateDTO) {
+            try {
+                if (id <= 0)
+                    return BadRequest("Invalid product ID.");
+                if (productUpdateDTO == null) {
+                    return BadRequest("Product data is required.");
+                }
+
+                var product = await _service.GetProductByIdAsync(id);
+                if (product == null) {
+                    return NotFound($"Product with ID {id} was not found.");
+                }
+
+                _mapper.Map(productUpdateDTO, product);
+                await _service.UpdateProductAsync(product);
+                
+                var productDTO = _mapper.Map<ProductDTO>(product);
+                return Ok(productDTO);
+            } catch (Exception ex) {
+                return StatusCode(500, $"An error occurred while updating the product: {ex.Message}");
+            }
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<ActionResult> DeleteProduct(int id) {
+            try {
+                if (id <= 0)
+                    return BadRequest("Invalid product ID.");
+
+                bool deleteResult = await _service.DeleteProductAsync(id);
+                if (!deleteResult) {
+                    return NotFound($"Product with ID {id} was not found.");
+                }
+
+                return Ok($"Product with ID {id} has been deleted.");
+            } catch (Exception ex) {
+                return StatusCode(500, $"An error occurred while deleting the product: {ex.Message}");
+            }
+        }
+    }
+}
