@@ -24,6 +24,7 @@ namespace ECommerce.Application.Repositories {
                             .Include(o => o.OrderItems)
                             .ThenInclude(oi => oi.Product)
                             .Include(o => o.OrderStatus)
+                            .Include(o => o.PaymentMethod)
                             .FirstOrDefaultAsync(o => o.Id == orderId);
         }
 
@@ -32,6 +33,7 @@ namespace ECommerce.Application.Repositories {
                             .Include(o => o.OrderItems)
                             .ThenInclude(oi => oi.Product)
                             .Include(o => o.OrderStatus)
+                            .Include(o => o.PaymentMethod)
                             .Where(o => o.UserId == userId)
                             .ToListAsync();
         }

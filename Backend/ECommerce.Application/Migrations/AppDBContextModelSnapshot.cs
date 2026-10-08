@@ -116,12 +116,22 @@ namespace ECommerce.Application.Migrations
                     b.Property<int>("OrderStatusId")
                         .HasColumnType("int");
 
+                    b.Property<int>("PaymentMethodId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ShippingAddress")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
                     b.Property<int>("UserId")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
 
                     b.HasIndex("OrderStatusId");
+
+                    b.HasIndex("PaymentMethodId");
 
                     b.HasIndex("UserId");
 
@@ -177,27 +187,57 @@ namespace ECommerce.Application.Migrations
                         new
                         {
                             Id = 1,
-                            Name = "Pending"
-                        },
-                        new
-                        {
-                            Id = 2,
                             Name = "Processing"
                         },
                         new
                         {
-                            Id = 3,
+                            Id = 2,
                             Name = "Shipped"
                         },
                         new
                         {
-                            Id = 4,
+                            Id = 3,
                             Name = "Delivered"
                         },
                         new
                         {
-                            Id = 5,
+                            Id = 4,
                             Name = "Cancelled"
+                        });
+                });
+
+            modelBuilder.Entity("ECommerce.Domain.Models.PaymentMethod", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("PaymentMethods");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Credit Card"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Debit Card"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Net Banking"
                         });
                 });
 
@@ -297,6 +337,10 @@ namespace ECommerce.Application.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.HasKey("Id");
 
                     b.ToTable("Users");
@@ -340,6 +384,12 @@ namespace ECommerce.Application.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("ECommerce.Domain.Models.PaymentMethod", "PaymentMethod")
+                        .WithMany()
+                        .HasForeignKey("PaymentMethodId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("ECommerce.Domain.Models.User", "User")
                         .WithMany("Orders")
                         .HasForeignKey("UserId")
@@ -347,6 +397,8 @@ namespace ECommerce.Application.Migrations
                         .IsRequired();
 
                     b.Navigation("OrderStatus");
+
+                    b.Navigation("PaymentMethod");
 
                     b.Navigation("User");
                 });

@@ -17,7 +17,7 @@ namespace ECommerce.API.Controllers {
         }
 
         [HttpPost("register")]
-        public async Task<ActionResult<UserDTO>> RegisterUser([FromBody] UserRegisterDTO userRegisterDTO) {
+        public async Task<ActionResult<UserRegisterResponseDTO>> RegisterUser([FromBody] UserRegisterDTO userRegisterDTO) {
             try {
                 if (
                     userRegisterDTO == null ||
@@ -35,7 +35,7 @@ namespace ECommerce.API.Controllers {
 
                 var newUser = await _service.RegisterUserAsync(userRegisterDTO);
 
-                var userDTO = _mapper.Map<UserDTO>(newUser);
+                var userDTO = _mapper.Map<UserRegisterResponseDTO>(newUser);
                 return StatusCode(201, userDTO);
             } catch (Exception ex) {
                 return StatusCode(500, $"An error occurred while adding the user: {ex.Message}");
@@ -43,7 +43,7 @@ namespace ECommerce.API.Controllers {
         }
 
         [HttpPost("login")]
-        public async Task<ActionResult<UserLoginDTO>> LoginUser(UserLoginDTO userLoginDTO) {
+        public async Task<ActionResult<UserLoginResponseDTO>> LoginUser(UserLoginDTO userLoginDTO) {
             try {
                 if (
                     userLoginDTO == null ||

@@ -57,6 +57,7 @@ builder.Services.AddScoped<CategoryRepository>();
 builder.Services.AddScoped<UserRepository>();
 builder.Services.AddScoped<CartRepository>();
 builder.Services.AddScoped<OrderRepository>();
+builder.Services.AddScoped<PaymentMethodRepository>();
 
 // --- SERVICES ---
 builder.Services.AddScoped<ProductService>();
@@ -73,15 +74,29 @@ builder.Services.AddAutoMapper(o => {
         );
     o.CreateMap<ProductCreateDTO, Product>().ReverseMap();
     o.CreateMap<ProductUpdateDTO, Product>().ReverseMap();
+
     o.CreateMap<Category, CategoryDTO>().ReverseMap();
     o.CreateMap<Category, CategoryCreateAndUpdateDTO>().ReverseMap();
-    o.CreateMap<User, UserDTO>().ReverseMap();
+
+    //o.CreateMap<User, UserLoginResponseDTO>()
+    //    .ForMember(
+    //        dest => dest.Role,
+    //        opt => opt.MapFrom(src => src.Role.ToString())
+    //    );
+
+    o.CreateMap<User, UserRegisterResponseDTO>()
+        .ForMember(
+            dest => dest.Role,
+            opt => opt.MapFrom(src => src.Role.ToString())
+        );
+
     o.CreateMap<Cart, CartDTO>();
     o.CreateMap<CartItem, CartItemDTO>()
        .ForMember(
             dest => dest.ProductName,
             opt => opt.MapFrom(src => src.Product!.Name)
         );
+
     o.CreateMap<Order, OrderDTO>()
         .ForMember(
             dest => dest.OrderStatus,
@@ -90,6 +105,10 @@ builder.Services.AddAutoMapper(o => {
         .ForMember(
             dest => dest.OrderItems,
             opt => opt.MapFrom(src => src.OrderItems)
+        )
+        .ForMember(
+            dest => dest.PaymentMethod,
+            opt => opt.MapFrom(src => src.PaymentMethod!.Name)
         );
     o.CreateMap<OrderItem, OrderItemDTO>()
         .ForMember(
@@ -106,7 +125,10 @@ if (app.Environment.IsDevelopment()) {
     app.MapScalarApiReference();
 }
 
+
 app.UseHttpsRedirection();
+
+app.UseAuthentication();
 
 app.UseAuthorization();
 

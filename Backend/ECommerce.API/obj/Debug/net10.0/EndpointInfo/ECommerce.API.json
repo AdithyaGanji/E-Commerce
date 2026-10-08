@@ -13,25 +13,10 @@
     }
   ],
   "paths": {
-    "/api/carts/{userId}": {
+    "/api/carts": {
       "get": {
         "tags": [
           "Cart"
-        ],
-        "parameters": [
-          {
-            "name": "userId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
-              "format": "int32"
-            }
-          }
         ],
         "responses": {
           "200": {
@@ -59,21 +44,6 @@
       "post": {
         "tags": [
           "Cart"
-        ],
-        "parameters": [
-          {
-            "name": "userId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
-              "format": "int32"
-            }
-          }
         ],
         "requestBody": {
           "content": {
@@ -424,25 +394,10 @@
         }
       }
     },
-    "/api/orders/{userId}": {
+    "/api/orders": {
       "get": {
         "tags": [
           "Order"
-        ],
-        "parameters": [
-          {
-            "name": "userId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
-              "format": "int32"
-            }
-          }
         ],
         "responses": {
           "200": {
@@ -480,21 +435,26 @@
         "tags": [
           "Order"
         ],
-        "parameters": [
-          {
-            "name": "userId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "pattern": "^-?(?:0|[1-9]\\d*)$",
-              "type": [
-                "integer",
-                "string"
-              ],
-              "format": "int32"
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrderCreateDTO"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrderCreateDTO"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrderCreateDTO"
+              }
             }
-          }
-        ],
+          },
+          "required": true
+        },
         "responses": {
           "200": {
             "description": "OK",
@@ -766,17 +726,17 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/UserDTO"
+                  "$ref": "#/components/schemas/UserRegisterResponseDTO"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/UserDTO"
+                  "$ref": "#/components/schemas/UserRegisterResponseDTO"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/UserDTO"
+                  "$ref": "#/components/schemas/UserRegisterResponseDTO"
                 }
               }
             }
@@ -815,17 +775,17 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/UserLoginDTO"
+                  "$ref": "#/components/schemas/UserLoginResponseDTO"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/UserLoginDTO"
+                  "$ref": "#/components/schemas/UserLoginResponseDTO"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/UserLoginDTO"
+                  "$ref": "#/components/schemas/UserLoginResponseDTO"
                 }
               }
             }
@@ -840,14 +800,6 @@
         "type": "object",
         "properties": {
           "id": {
-            "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "type": [
-              "integer",
-              "string"
-            ],
-            "format": "int32"
-          },
-          "userId": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
             "type": [
               "integer",
@@ -966,6 +918,26 @@
           }
         }
       },
+      "OrderCreateDTO": {
+        "required": [
+          "shippingAddress",
+          "paymentMethodId"
+        ],
+        "type": "object",
+        "properties": {
+          "shippingAddress": {
+            "type": "string"
+          },
+          "paymentMethodId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
       "OrderDTO": {
         "required": [
           "orderDate"
@@ -991,6 +963,12 @@
             "format": "date-time"
           },
           "orderStatus": {
+            "type": "string"
+          },
+          "shippingAddress": {
+            "type": "string"
+          },
+          "paymentMethod": {
             "type": "string"
           },
           "orderTotal": {
@@ -1189,10 +1167,27 @@
           }
         }
       },
-      "UserDTO": {
+      "UserLoginDTO": {
+        "required": [
+          "email",
+          "password"
+        ],
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          }
+        }
+      },
+      "UserLoginResponseDTO": {
         "required": [
           "name",
-          "email"
+          "email",
+          "role",
+          "token"
         ],
         "type": "object",
         "properties": {
@@ -1201,21 +1196,8 @@
           },
           "email": {
             "type": "string"
-          }
-        }
-      },
-      "UserLoginDTO": {
-        "required": [
-          "email",
-          "password",
-          "token"
-        ],
-        "type": "object",
-        "properties": {
-          "email": {
-            "type": "string"
           },
-          "password": {
+          "role": {
             "type": "string"
           },
           "token": {
@@ -1238,6 +1220,25 @@
             "type": "string"
           },
           "password": {
+            "type": "string"
+          }
+        }
+      },
+      "UserRegisterResponseDTO": {
+        "required": [
+          "name",
+          "email",
+          "role"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "role": {
             "type": "string"
           }
         }

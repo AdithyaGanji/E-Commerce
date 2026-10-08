@@ -14,6 +14,7 @@ namespace ECommerce.Application.Data {
         public DbSet<OrderStatus> OrderStatuses { get; set; }
         public DbSet<Cart> Carts { get; set; }
         public DbSet<CartItem> CartItems { get; set; }
+        public DbSet<PaymentMethod> PaymentMethods { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder) {
             base.OnModelCreating(modelBuilder);
@@ -33,12 +34,21 @@ namespace ECommerce.Application.Data {
             );
 
             modelBuilder.Entity<OrderStatus>().HasData(
-                new OrderStatus { Id = 1, Name = "Pending" },
-                new OrderStatus { Id = 2, Name = "Processing" },
-                new OrderStatus { Id = 3, Name = "Shipped" },
-                new OrderStatus { Id = 4, Name = "Delivered" },
-                new OrderStatus { Id = 5, Name = "Cancelled" }
+                new OrderStatus { Id = 1, Name = "Processing" },
+                new OrderStatus { Id = 2, Name = "Shipped" },
+                new OrderStatus { Id = 3, Name = "Delivered" },
+                new OrderStatus { Id = 4, Name = "Cancelled" }
             );
+
+            modelBuilder.Entity<PaymentMethod>().HasData(
+                new PaymentMethod { Id = 1, Name = "Credit Card" },
+                new PaymentMethod { Id = 2, Name = "Debit Card" },
+                new PaymentMethod { Id = 3, Name = "Net Banking" }
+            );
+
+            modelBuilder.Entity<User>()
+                .Property(u => u.Role)
+                .HasConversion<string>();
         }
     }
 }

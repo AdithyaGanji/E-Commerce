@@ -18,8 +18,13 @@ namespace ECommerce.Domain.Models {
 
         [Required]
         public required string PasswordHash { get; set; }
+        public Role Role { get; set; } = Role.Customer;
 
         public ICollection<Order> Orders { get; set; } = new List<Order>();
-        public Cart? Cart { get; set; }
+        public Cart? Cart { get; set; } = new Cart();
+    }
+    public enum Role {
+        Customer,
+        Admin
     }
 }

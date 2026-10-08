@@ -2,6 +2,7 @@
 using ECommerce.Application.DTOs.Products;
 using ECommerce.Application.Services;
 using ECommerce.Domain.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ECommerce.API.Controllers {
@@ -46,11 +47,15 @@ namespace ECommerce.API.Controllers {
             }
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         public async Task<ActionResult<ProductDTO>> AddProduct([FromBody] ProductCreateDTO productCreateDTO) {
             try {
-                if (productCreateDTO == null) {
+                if (productCreateDTO == null || string.IsNullOrWhiteSpace(productCreateDTO.Name)) {
                     return BadRequest("Product data is required.");
+                }
+                if (productCreateDTO.Price <= 0) {
+                    return BadRequest("Product price must be greater than zero.");
                 }
 
                 var product = _mapper.Map<Product>(productCreateDTO);
@@ -65,13 +70,17 @@ namespace ECommerce.API.Controllers {
             }
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPut("{id}")]
         public async Task<ActionResult<ProductDTO>> UpdateProduct(int id, [FromBody] ProductUpdateDTO productUpdateDTO) {
             try {
                 if (id <= 0)
                     return BadRequest("Invalid product ID.");
-                if (productUpdateDTO == null) {
+                if (productUpdateDTO == null || string.IsNullOrWhiteSpace(productUpdateDTO.Name)) {
                     return BadRequest("Product data is required.");
+                }
+                if (productUpdateDTO.Price <= 0) {
+                    return BadRequest("Product price must be greater than zero.");
                 }
 
                 var product = await _service.GetProductByIdAsync(id);
@@ -89,6 +98,7 @@ namespace ECommerce.API.Controllers {
             }
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpDelete("{id}")]
         public async Task<ActionResult> DeleteProduct(int id) {
             try {

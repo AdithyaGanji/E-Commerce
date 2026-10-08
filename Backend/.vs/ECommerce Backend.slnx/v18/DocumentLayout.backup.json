@@ -1,14 +1,22 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\GanjiAdithya\\source\\repos\\ECommerce\\ECommerce Backend\\",
+  "WorkspaceRootPath": "C:\\Users\\GanjiAdithya\\source\\repos\\E-Commerce App\\Backend\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{FD4C1BBB-E0EB-4FDD-E1E3-C842D826F36B}|ECommerce.Application\\ECommerce.Application.csproj|c:\\users\\ganjiadithya\\source\\repos\\ecommerce\\ecommerce backend\\ecommerce.application\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{FD4C1BBB-E0EB-4FDD-E1E3-C842D826F36B}|ECommerce.Application\\ECommerce.Application.csproj|solutionrelative:ecommerce.application\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{FD4C1BBB-E0EB-4FDD-E1E3-C842D826F36B}|ECommerce.Application\\ECommerce.Application.csproj|c:\\users\\ganjiadithya\\source\\repos\\e-commerce app\\backend\\ecommerce.application\\services\\cartservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FD4C1BBB-E0EB-4FDD-E1E3-C842D826F36B}|ECommerce.Application\\ECommerce.Application.csproj|solutionrelative:ecommerce.application\\services\\cartservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{F57E33FB-CDB3-6F39-453C-B2F68A5DC768}|ECommerce.API\\ECommerce.API.csproj|c:\\users\\ganjiadithya\\source\\repos\\ecommerce\\ecommerce backend\\ecommerce.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{F57E33FB-CDB3-6F39-453C-B2F68A5DC768}|ECommerce.API\\ECommerce.API.csproj|c:\\users\\ganjiadithya\\source\\repos\\e-commerce app\\backend\\ecommerce.api\\controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F57E33FB-CDB3-6F39-453C-B2F68A5DC768}|ECommerce.API\\ECommerce.API.csproj|solutionrelative:ecommerce.api\\controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F57E33FB-CDB3-6F39-453C-B2F68A5DC768}|ECommerce.API\\ECommerce.API.csproj|c:\\users\\ganjiadithya\\source\\repos\\e-commerce app\\backend\\ecommerce.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F57E33FB-CDB3-6F39-453C-B2F68A5DC768}|ECommerce.API\\ECommerce.API.csproj|solutionrelative:ecommerce.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FD4C1BBB-E0EB-4FDD-E1E3-C842D826F36B}|ECommerce.Application\\ECommerce.Application.csproj|c:\\users\\ganjiadithya\\source\\repos\\e-commerce app\\backend\\ecommerce.application\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FD4C1BBB-E0EB-4FDD-E1E3-C842D826F36B}|ECommerce.Application\\ECommerce.Application.csproj|solutionrelative:ecommerce.application\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -18,33 +26,59 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 2,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\GanjiAdithya\\source\\repos\\ECommerce\\ECommerce Backend\\ECommerce.API\\Program.cs",
-              "RelativeDocumentMoniker": "ECommerce.API\\Program.cs",
-              "ToolTip": "C:\\Users\\GanjiAdithya\\source\\repos\\ECommerce\\ECommerce Backend\\ECommerce.API\\Program.cs",
-              "RelativeToolTip": "ECommerce.API\\Program.cs",
-              "ViewState": "AgIAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 3,
+              "Title": "AppDBContext.cs",
+              "DocumentMoniker": "C:\\Users\\GanjiAdithya\\source\\repos\\E-Commerce App\\Backend\\ECommerce.Application\\Data\\AppDBContext.cs",
+              "RelativeDocumentMoniker": "ECommerce.Application\\Data\\AppDBContext.cs",
+              "ToolTip": "C:\\Users\\GanjiAdithya\\source\\repos\\E-Commerce App\\Backend\\ECommerce.Application\\Data\\AppDBContext.cs",
+              "RelativeToolTip": "ECommerce.Application\\Data\\AppDBContext.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAADYAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-07T04:08:50.058Z",
+              "WhenOpened": "2026-10-07T04:09:56.868Z",
+              "IsPinned": true
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\GanjiAdithya\\source\\repos\\E-Commerce App\\Backend\\ECommerce.API\\Program.cs",
+              "RelativeDocumentMoniker": "ECommerce.API\\Program.cs",
+              "ToolTip": "C:\\Users\\GanjiAdithya\\source\\repos\\E-Commerce App\\Backend\\ECommerce.API\\Program.cs",
+              "RelativeToolTip": "ECommerce.API\\Program.cs",
+              "ViewState": "AgIAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-07T11:05:31.392Z",
               "IsPinned": true,
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "AppDBContext.cs",
-              "DocumentMoniker": "C:\\Users\\GanjiAdithya\\source\\repos\\ECommerce\\ECommerce Backend\\ECommerce.Application\\Data\\AppDBContext.cs",
-              "RelativeDocumentMoniker": "ECommerce.Application\\Data\\AppDBContext.cs",
-              "ToolTip": "C:\\Users\\GanjiAdithya\\source\\repos\\ECommerce\\ECommerce Backend\\ECommerce.Application\\Data\\AppDBContext.cs",
-              "RelativeToolTip": "ECommerce.Application\\Data\\AppDBContext.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Title": "CartService.cs",
+              "DocumentMoniker": "C:\\Users\\GanjiAdithya\\source\\repos\\E-Commerce App\\Backend\\ECommerce.Application\\Services\\CartService.cs",
+              "RelativeDocumentMoniker": "ECommerce.Application\\Services\\CartService.cs",
+              "ToolTip": "C:\\Users\\GanjiAdithya\\source\\repos\\E-Commerce App\\Backend\\ECommerce.Application\\Services\\CartService.cs",
+              "RelativeToolTip": "ECommerce.Application\\Services\\CartService.cs",
+              "ViewState": "AgIAAE0AAAAAAAAAAAAQwFEAAAArAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-07T04:09:56.868Z",
+              "WhenOpened": "2026-10-08T03:57:24.893Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "CartController.cs",
+              "DocumentMoniker": "C:\\Users\\GanjiAdithya\\source\\repos\\E-Commerce App\\Backend\\ECommerce.API\\Controllers\\CartController.cs",
+              "RelativeDocumentMoniker": "ECommerce.API\\Controllers\\CartController.cs",
+              "ToolTip": "C:\\Users\\GanjiAdithya\\source\\repos\\E-Commerce App\\Backend\\ECommerce.API\\Controllers\\CartController.cs",
+              "RelativeToolTip": "ECommerce.API\\Controllers\\CartController.cs",
+              "ViewState": "AgIAAFYAAAAAAAAAAAAswF0AAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-08T03:57:17.617Z",
               "EditorCaption": ""
             }
           ]

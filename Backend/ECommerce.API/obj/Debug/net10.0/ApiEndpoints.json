@@ -1,6 +1,52 @@
 [
   {
     "ContainingType": "ECommerce.API.Controllers.CartController",
+    "Method": "GetCartByUserId",
+    "RelativePath": "api/carts",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "ECommerce.Application.DTOs.Cart.CartDTO",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "ECommerce.API.Controllers.CartController",
+    "Method": "AddCartItem",
+    "RelativePath": "api/carts",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "cartItemCreateDTO",
+        "Type": "ECommerce.Application.DTOs.CartItem.CartItemCreateDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "ECommerce.Application.DTOs.CartItem.CartItemDTO",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "ECommerce.API.Controllers.CartController",
     "Method": "UpdateCartItem",
     "RelativePath": "api/carts/{cartItemId}",
     "HttpMethod": "PUT",
@@ -45,63 +91,6 @@
       }
     ],
     "ReturnTypes": []
-  },
-  {
-    "ContainingType": "ECommerce.API.Controllers.CartController",
-    "Method": "GetCartByUserId",
-    "RelativePath": "api/carts/{userId}",
-    "HttpMethod": "GET",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "userId",
-        "Type": "System.Int32",
-        "IsRequired": true
-      }
-    ],
-    "ReturnTypes": [
-      {
-        "Type": "ECommerce.Application.DTOs.Cart.CartDTO",
-        "MediaTypes": [
-          "text/plain",
-          "application/json",
-          "text/json"
-        ],
-        "StatusCode": 200
-      }
-    ]
-  },
-  {
-    "ContainingType": "ECommerce.API.Controllers.CartController",
-    "Method": "AddCartItem",
-    "RelativePath": "api/carts/{userId}",
-    "HttpMethod": "POST",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "userId",
-        "Type": "System.Int32",
-        "IsRequired": true
-      },
-      {
-        "Name": "cartItemCreateDTO",
-        "Type": "ECommerce.Application.DTOs.CartItem.CartItemCreateDTO",
-        "IsRequired": true
-      }
-    ],
-    "ReturnTypes": [
-      {
-        "Type": "ECommerce.Application.DTOs.CartItem.CartItemDTO",
-        "MediaTypes": [
-          "text/plain",
-          "application/json",
-          "text/json"
-        ],
-        "StatusCode": 200
-      }
-    ]
   },
   {
     "ContainingType": "ECommerce.API.Controllers.CategoryController",
@@ -225,17 +214,11 @@
   {
     "ContainingType": "ECommerce.API.Controllers.OrderController",
     "Method": "GetAllOrders",
-    "RelativePath": "api/orders/{userId}",
+    "RelativePath": "api/orders",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
-    "Parameters": [
-      {
-        "Name": "userId",
-        "Type": "System.Int32",
-        "IsRequired": true
-      }
-    ],
+    "Parameters": [],
     "ReturnTypes": [
       {
         "Type": "System.Collections.Generic.IEnumerable\u00601[[ECommerce.Application.DTOs.Order.OrderDTO, ECommerce.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
@@ -251,14 +234,14 @@
   {
     "ContainingType": "ECommerce.API.Controllers.OrderController",
     "Method": "CreateOrder",
-    "RelativePath": "api/orders/{userId}",
+    "RelativePath": "api/orders",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "userId",
-        "Type": "System.Int32",
+        "Name": "orderCreateDTO",
+        "Type": "ECommerce.Application.DTOs.Order.OrderCreateDTO",
         "IsRequired": true
       }
     ],
@@ -409,7 +392,7 @@
     ],
     "ReturnTypes": [
       {
-        "Type": "ECommerce.Application.DTOs.User.UserLoginDTO",
+        "Type": "ECommerce.Application.DTOs.User.UserLoginResponseDTO",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -435,7 +418,7 @@
     ],
     "ReturnTypes": [
       {
-        "Type": "ECommerce.Application.DTOs.User.UserDTO",
+        "Type": "ECommerce.Application.DTOs.User.UserRegisterResponseDTO",
         "MediaTypes": [
           "text/plain",
           "application/json",

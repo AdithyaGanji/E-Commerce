@@ -1,4 +1,5 @@
 ﻿using ECommerce.Application.DTOs.CartItem;
+using ECommerce.Application.Exceptions;
 using ECommerce.Application.Repositories;
 using ECommerce.Domain.Models;
 using System;
@@ -16,6 +17,8 @@ namespace ECommerce.Application.Services {
             _productService = productService;
             _userService = userService;
         }
+
+        // --- CART OPERATIONS ---
         public async Task<Cart?> GetCartByUserIdAsync(int userId) {
             return await _repository.GetCartByUserIdAsync(userId);
         }
@@ -24,15 +27,27 @@ namespace ECommerce.Application.Services {
             return await _repository.CreateCartAsync(userId);
         }
 
+        public async Task ClearCartAsync(int userId) {
+            var cart = await _repository.GetCartByUserIdAsync(userId);
+            if (cart != null) {
+                await _repository.ClearCartAsync(cart.Id);
+            }
+        }
+
+        // --- CART ITEM OPERATIONS ---
         public async Task<CartItem?> AddCartItemAsync(int userId, CartItemCreateDTO cartItemCreateDTO) {
             var existingUser = await _userService.GetUserByIdAsync(userId);
             if (existingUser == null) {
-                throw new Exception($"User with ID {userId} not found.");
+                throw new UserNotFoundException($"User with ID {userId} not found.");
             }
 
             var existingProduct = await _productService.GetProductByIdAsync(cartItemCreateDTO.ProductId);
             if (existingProduct == null) {
-                throw new Exception("Product not found.");
+                throw new ProductNotFoundException("Product not found.");
+            }
+
+            if (cartItemCreateDTO.Quantity > existingProduct.StockQuantity) {
+                throw new InsufficientStockException("Quantity exceeds available stock.");
             }
 
             var cart = await _repository.GetCartByUserIdAsync(userId);
@@ -49,22 +64,29 @@ namespace ECommerce.Application.Services {
             return await _repository.AddCartItemAsync(cartItem);
         }
         
-        public async Task<CartItem?> UpdateCartItemAsync(int cartItemId, CartItemUpdateDTO cartItemUpdateDTO) {
-            if (cartItemUpdateDTO.Quantity <= 0) {
-                throw new Exception("Quantity must be greater than zero.");
-            }
+        public async Task<CartItem?> UpdateCartItemAsync(int userId, int cartItemId, CartItemUpdateDTO cartItemUpdateDTO) {
+            await ValidateCartAndCartItem(userId, cartItemId);
 
             var cartItem = await _repository.GetCartItemByIdAsync(cartItemId);
             if (cartItem == null) {
                 return null;
             }
 
-            cartItem.Quantity = cartItemUpdateDTO.Quantity;
+            int oldQuantity = cartItem.Quantity;
+            int newQuantity = cartItemUpdateDTO.Quantity;
+
+            if (newQuantity - oldQuantity > cartItem.Product!.StockQuantity) {
+                throw new InsufficientStockException("Quantity exceeds available stock.");
+            }
+
+            cartItem.Quantity = newQuantity;
 
             await _repository.UpdateCartItemAsync(cartItem);
             return cartItem;
         }
-        public async Task<bool> DeleteCartItemAsync(int cartItemId) {
+        public async Task<bool> DeleteCartItemAsync(int userId, int cartItemId) {
+            await ValidateCartAndCartItem(userId, cartItemId);
+
             var existingCartItem = await _repository.GetCartItemByIdAsync(cartItemId);
             if (existingCartItem == null) {
                 return false;
@@ -72,6 +94,22 @@ namespace ECommerce.Application.Services {
 
             await _repository.DeleteCartItemAsync(cartItemId);
             return true;
+        }
+
+        // --- HELPERS ---
+        public async Task ValidateCartAndCartItem(int userId, int cartItemId) {
+            var cart = await _repository.GetCartByUserIdAsync(userId);
+            if (cart == null) {
+                throw new CartNotFoundException("Cart not found.");
+            }
+
+            foreach (var item in cart.Items) {
+                if (item.Id == cartItemId) {
+                    return;
+                }
+            }
+
+            throw new CartItemNotFoundException("Cart item not found in the user's cart.");
         }
     }
 }

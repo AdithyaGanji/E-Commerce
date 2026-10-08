@@ -36,6 +36,14 @@ namespace ECommerce.Application.Repositories {
             return cart;
         }
 
+        public async Task ClearCartAsync(int cartId) {
+            var cart = await _db.Carts.Include(c => c.Items).FirstOrDefaultAsync(c => c.Id == cartId);
+            if (cart != null) {
+                _db.CartItems.RemoveRange(cart.Items);
+                await _db.SaveChangesAsync();
+            }
+        }
+
         // --- CART ITEM OPERATIONS ---
         public async Task<CartItem?> GetCartItemByIdAsync(int cartItemId) {
             return await _db.CartItems.Include(ci => ci.Product).FirstOrDefaultAsync(ci => ci.Id == cartItemId);

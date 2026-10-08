@@ -33,6 +33,7 @@ namespace ECommerce.Application.Services {
             User user = new() {
                 Name = userRegisterDTO.Name,
                 Email = userRegisterDTO.Email,
+                Role = Role.Customer,
                 PasswordHash = passwordHash
             };
 
@@ -40,7 +41,7 @@ namespace ECommerce.Application.Services {
             return user;
         }
 
-        public async Task<UserLoginDTO?> LoginUserAsync(UserLoginDTO userLoginDTO) {
+        public async Task<UserLoginResponseDTO?> LoginUserAsync(UserLoginDTO userLoginDTO) {
             var existingUser = await _repository.GetUserByEmailAsync(userLoginDTO.Email);
             if (existingUser == null)
                 return null;
@@ -50,9 +51,10 @@ namespace ECommerce.Application.Services {
                 return null;
 
             var token = GenerateJwtToken(existingUser);
-            var userLoginResponse = new UserLoginDTO {
+            var userLoginResponse = new UserLoginResponseDTO {
+                Name = existingUser.Name,
                 Email = existingUser.Email,
-                Password = userLoginDTO.Password,
+                Role = existingUser.Role.ToString(),
                 Token = token
             };
 
@@ -77,7 +79,8 @@ namespace ECommerce.Application.Services {
             var claims = new[] {
                 new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
                 new Claim(ClaimTypes.Name, user.Name),
-                new Claim(ClaimTypes.Email, user.Email)
+                new Claim(ClaimTypes.Email, user.Email),
+                new Claim(ClaimTypes.Role, user.Role.ToString())
             };
 
             var key = new SymmetricSecurityKey(

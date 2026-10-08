@@ -13,3 +13,19 @@ C:\Users\GanjiAdithya\source\repos\ECommerce.API\ECommerce.Domain\obj\Debug\net1
 C:\Users\GanjiAdithya\source\repos\ECommerce.API\ECommerce.Domain\bin\Debug\net10.0\ECommerce.Domain.runtimeconfig.json
 C:\Users\GanjiAdithya\source\repos\ECommerce.API\ECommerce.Domain\obj\Debug\net10.0\ECommerce.Domain.genruntimeconfig.cache
 C:\Users\GanjiAdithya\source\repos\ECommerce.API\ECommerce.Domain\obj\Debug\net10.0\ECommerce.Domain.csproj.AssemblyReference.cache
+C:\Users\GanjiAdithya\source\repos\E-Commerce App\Backend\ECommerce.Domain\bin\Debug\net10.0\ECommerce.Domain.deps.json
+C:\Users\GanjiAdithya\source\repos\E-Commerce App\Backend\ECommerce.Domain\bin\Debug\net10.0\ECommerce.Domain.runtimeconfig.json
+C:\Users\GanjiAdithya\source\repos\E-Commerce App\Backend\ECommerce.Domain\bin\Debug\net10.0\ECommerce.Domain.dll
+C:\Users\GanjiAdithya\source\repos\E-Commerce App\Backend\ECommerce.Domain\bin\Debug\net10.0\ECommerce.Domain.pdb
+C:\Users\GanjiAdithya\source\repos\E-Commerce App\Backend\ECommerce.Domain\obj\Debug\net10.0\ECommerce.Domain.csproj.AssemblyReference.cache
+C:\Users\GanjiAdithya\source\repos\E-Commerce App\Backend\ECommerce.Domain\obj\Debug\net10.0\ECommerce.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\GanjiAdithya\source\repos\E-Commerce App\Backend\ECommerce.Domain\obj\Debug\net10.0\ECommerce.Domain.AssemblyInfoInputs.cache
+C:\Users\GanjiAdithya\source\repos\E-Commerce App\Backend\ECommerce.Domain\obj\Debug\net10.0\ECommerce.Domain.AssemblyInfo.cs
+C:\Users\GanjiAdithya\source\repos\E-Commerce App\Backend\ECommerce.Domain\obj\Debug\net10.0\ECommerce.Domain.csproj.CoreCompileInputs.cache
+C:\Users\GanjiAdithya\source\repos\E-Commerce App\Backend\ECommerce.Domain\obj\Debug\net10.0\ECommerce.Domain.sourcelink.json
+C:\Users\GanjiAdithya\source\repos\E-Commerce App\Backend\ECommerce.Domain\obj\Debug\net10.0\ECommerce.Domain.dll
+C:\Users\GanjiAdithya\source\repos\E-Commerce App\Backend\ECommerce.Domain\obj\Debug\net10.0\refint\ECommerce.Domain.dll
+C:\Users\GanjiAdithya\source\repos\E-Commerce App\Backend\ECommerce.Domain\obj\Debug\net10.0\ECommerce.Domain.pdb
+C:\Users\GanjiAdithya\source\repos\E-Commerce App\Backend\ECommerce.Domain\obj\Debug\net10.0\ECommerce.Domain.genruntimeconfig.cache
+C:\Users\GanjiAdithya\source\repos\E-Commerce App\Backend\ECommerce.Domain\obj\Debug\net10.0\ref\ECommerce.Domain.dll
+C:\Users\GanjiAdithya\source\repos\E-Commerce App\Backend\ECommerce.Domain\obj\Debug\net10.0\ECommerc.8ED50DBB.Up2Date
