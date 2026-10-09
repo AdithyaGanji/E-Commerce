@@ -238,6 +238,11 @@ namespace ECommerce.Application.Migrations
                         {
                             Id = 3,
                             Name = "Net Banking"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "Cash on Delivery"
                         });
                 });
 
@@ -255,6 +260,9 @@ namespace ECommerce.Application.Migrations
                     b.Property<string>("Description")
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("ImageURL")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Name")
                         .IsRequired()

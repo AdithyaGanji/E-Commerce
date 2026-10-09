@@ -3,12 +3,12 @@
   "WorkspaceRootPath": "C:\\Users\\GanjiAdithya\\source\\repos\\E-Commerce App\\Backend\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{F57E33FB-CDB3-6F39-453C-B2F68A5DC768}|ECommerce.API\\ECommerce.API.csproj|c:\\users\\ganjiadithya\\source\\repos\\e-commerce app\\backend\\ecommerce.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F57E33FB-CDB3-6F39-453C-B2F68A5DC768}|ECommerce.API\\ECommerce.API.csproj|solutionrelative:ecommerce.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{FD4C1BBB-E0EB-4FDD-E1E3-C842D826F36B}|ECommerce.Application\\ECommerce.Application.csproj|c:\\users\\ganjiadithya\\source\\repos\\e-commerce app\\backend\\ecommerce.application\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{FD4C1BBB-E0EB-4FDD-E1E3-C842D826F36B}|ECommerce.Application\\ECommerce.Application.csproj|solutionrelative:ecommerce.application\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F57E33FB-CDB3-6F39-453C-B2F68A5DC768}|ECommerce.API\\ECommerce.API.csproj|c:\\users\\ganjiadithya\\source\\repos\\e-commerce app\\backend\\ecommerce.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F57E33FB-CDB3-6F39-453C-B2F68A5DC768}|ECommerce.API\\ECommerce.API.csproj|solutionrelative:ecommerce.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -18,32 +18,33 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
               "Title": "AppDBContext.cs",
               "DocumentMoniker": "C:\\Users\\GanjiAdithya\\source\\repos\\E-Commerce App\\Backend\\ECommerce.Application\\Data\\AppDBContext.cs",
               "RelativeDocumentMoniker": "ECommerce.Application\\Data\\AppDBContext.cs",
               "ToolTip": "C:\\Users\\GanjiAdithya\\source\\repos\\E-Commerce App\\Backend\\ECommerce.Application\\Data\\AppDBContext.cs",
               "RelativeToolTip": "ECommerce.Application\\Data\\AppDBContext.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAADYAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAACAAAAAAAAAAAAAUwDcAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-07T04:09:56.868Z",
-              "IsPinned": true
+              "WhenOpened": "2026-10-09T06:45:30.954Z",
+              "IsPinned": true,
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\Users\\GanjiAdithya\\source\\repos\\E-Commerce App\\Backend\\ECommerce.API\\Program.cs",
               "RelativeDocumentMoniker": "ECommerce.API\\Program.cs",
               "ToolTip": "C:\\Users\\GanjiAdithya\\source\\repos\\E-Commerce App\\Backend\\ECommerce.API\\Program.cs",
               "RelativeToolTip": "ECommerce.API\\Program.cs",
-              "ViewState": "AgIAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAH4AAAAAAAAAAAAAAIkAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-07T11:05:31.392Z",
+              "WhenOpened": "2026-10-09T06:45:21.677Z",
               "IsPinned": true,
               "EditorCaption": ""
             }

@@ -21,6 +21,16 @@ namespace ECommerce.Application.Repositories {
             return await _db.Categories.FindAsync(id);
         }
 
+        public async Task<int?> GetCategoryIdByNameAsync(string categoryName) {
+            var category = await _db.Categories.FirstOrDefaultAsync(
+                c => c.Name.ToLower() == categoryName.Trim().ToLower()
+            );
+            if (category != null)
+                return category.Id;
+
+            return null;
+        }
+
         public async Task AddCategoryAsync(Category category) {
             await _db.Categories.AddAsync(category);
             await _db.SaveChangesAsync();

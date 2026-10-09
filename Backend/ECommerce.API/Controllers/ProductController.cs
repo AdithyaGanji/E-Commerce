@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using ECommerce.Application.DTOs.Products;
+using ECommerce.Application.Exceptions.NotFound;
 using ECommerce.Application.Services;
 using ECommerce.Domain.Models;
 using Microsoft.AspNetCore.Authorization;
@@ -18,12 +19,17 @@ namespace ECommerce.API.Controllers {
         }
 
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<ProductDTO>>> GetAllProducts() {
+        public async Task<ActionResult<IEnumerable<ProductDTO>>> GetAllProducts([FromQuery] string? category = null) {
             try {
-                var products = await _service.GetAllProductsAsync();
+                if (category != null && category.Length == 0)
+                    return BadRequest("Category name cannot be an empty string.");
+
+                var products = await _service.GetAllProductsAsync(category);
                 var productDTOs = _mapper.Map<IEnumerable<ProductDTO>>(products);
 
                 return Ok(productDTOs);
+            } catch (CategoryNotFoundException ex) {
+                return NotFound(ex.Message);
             } catch (Exception ex) {
                 return StatusCode(500, $"An error occurred while retrieving products: {ex.Message}");
             }

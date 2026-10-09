@@ -13,8 +13,16 @@ namespace ECommerce.Application.Repositories {
         public ProductRepository(AppDBContext db) {
             _db = db;
         }
-        public async Task<List<Product>> GetAllProductsAsync() {
-            return await _db.Products.Include(p => p.Category).ToListAsync();
+        public async Task<List<Product>> GetAllProductsAsync(int? categoryId) {
+            var query = _db.Products
+                .Include(p => p.Category)
+                .Where(p => p.StockQuantity > 0);
+
+            if (categoryId != null) {
+                query = query.Where(p => p.Category!.Id == categoryId);
+            }
+
+            return await query.ToListAsync();
         }
 
         public async Task<Product?> GetProductByIdAsync(int id) {

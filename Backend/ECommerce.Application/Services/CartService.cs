@@ -1,5 +1,7 @@
 ﻿using ECommerce.Application.DTOs.CartItem;
 using ECommerce.Application.Exceptions;
+using ECommerce.Application.Exceptions.NotFound;
+using ECommerce.Application.Exceptions.Validations;
 using ECommerce.Application.Repositories;
 using ECommerce.Domain.Models;
 using System;

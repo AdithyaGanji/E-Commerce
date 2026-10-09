@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace ECommerce.API.Controllers {
     [ApiController]
-    [Route("api/users")]
+    [Route("api/auth")]
     public class UserController : ControllerBase {
         private readonly UserService _service;
         private readonly IMapper _mapper;

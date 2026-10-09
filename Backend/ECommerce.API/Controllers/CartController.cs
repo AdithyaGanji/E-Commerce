@@ -2,7 +2,8 @@
 using ECommerce.Application.DTOs.Cart;
 using ECommerce.Application.DTOs.CartItem;
 using ECommerce.Application.DTOs.Products;
-using ECommerce.Application.Exceptions;
+using ECommerce.Application.Exceptions.NotFound;
+using ECommerce.Application.Exceptions.Validations;
 using ECommerce.Application.Services;
 using ECommerce.Domain.Models;
 using Microsoft.AspNetCore.Authorization;
@@ -11,7 +12,7 @@ using System.Security.Claims;
 
 namespace ECommerce.API.Controllers {
     [ApiController]
-    [Route("api/carts")]
+    [Route("api/cart")]
     public class CartController : ControllerBase {
         private readonly CartService _service;
         private readonly IMapper _mapper;
@@ -47,7 +48,7 @@ namespace ECommerce.API.Controllers {
         }
 
         [Authorize]
-        [HttpPost()]
+        [HttpPost("items")]
         public async Task<ActionResult<CartItemDTO>> AddCartItem([FromBody] CartItemCreateDTO cartItemCreateDTO) {
             try {
                 var userId = int.Parse(
@@ -80,23 +81,23 @@ namespace ECommerce.API.Controllers {
         }
 
         [Authorize()]
-        [HttpPut("{cartItemId}")]
-        public async Task<ActionResult<ProductDTO>> UpdateCartItem(int cartItemId, [FromBody] CartItemUpdateDTO cartItemUpdateDTO) {
+        [HttpPut("items/{id}")]
+        public async Task<ActionResult<ProductDTO>> UpdateCartItem(int id, [FromBody] CartItemUpdateDTO cartItemUpdateDTO) {
             try {
                 var userId = int.Parse(
                     User.FindFirst(ClaimTypes.NameIdentifier)!.Value
                 );
 
-                if (cartItemId <= 0)
+                if (id <= 0)
                     return BadRequest("Invalid cart item ID.");
                 if (cartItemUpdateDTO == null)
                     return BadRequest("Cart item data is required.");
                 if (cartItemUpdateDTO.Quantity <= 0)
                     return BadRequest("Quantity must be greater than zero.");
 
-                var cartItem = await _service.UpdateCartItemAsync(userId, cartItemId, cartItemUpdateDTO);
+                var cartItem = await _service.UpdateCartItemAsync(userId, id, cartItemUpdateDTO);
                 if (cartItem == null) {
-                    return NotFound($"Cart item with ID {cartItemId} was not found.");
+                    return NotFound($"Cart item with ID {id} was not found.");
                 }
 
                 var cartItemDTO = _mapper.Map<CartItemDTO>(cartItem);
@@ -115,22 +116,22 @@ namespace ECommerce.API.Controllers {
         }
 
         [Authorize()]
-        [HttpDelete("{cartItemId}")]
-        public async Task<ActionResult> DeleteCartItem(int cartItemId) {
+        [HttpDelete("items/{id}")]
+        public async Task<ActionResult> DeleteCartItem(int id) {
             try {
                 var userId = int.Parse(
                     User.FindFirst(ClaimTypes.NameIdentifier)!.Value
                 );
 
-                if (cartItemId <= 0)
+                if (id <= 0)
                     return BadRequest("Invalid cart item ID.");
 
-                bool deleteResult = await _service.DeleteCartItemAsync(userId, cartItemId);
+                bool deleteResult = await _service.DeleteCartItemAsync(userId, id);
                 if (!deleteResult) {
-                    return NotFound($"Cart item with ID {cartItemId} was not found.");
+                    return NotFound($"Cart item with ID {id} was not found.");
                 }
 
-                return Ok($"Cart item with ID {cartItemId} has been deleted.");
+                return Ok($"Cart item with ID {id} has been deleted.");
             } catch (UserNotFoundException ex) {
                 return StatusCode(404, ex.Message);
             } catch (CartNotFoundException ex) {

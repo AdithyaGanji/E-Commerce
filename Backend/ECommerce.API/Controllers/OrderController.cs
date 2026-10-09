@@ -1,9 +1,11 @@
 ﻿using AutoMapper;
 using ECommerce.Application.DTOs.Order;
-using ECommerce.Application.Exceptions;
+using ECommerce.Application.Exceptions.NotFound;
+using ECommerce.Application.Exceptions.Validations;
 using ECommerce.Application.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.SignalR;
 using System.Security.Claims;
 
 namespace ECommerce.API.Controllers {
@@ -12,7 +14,6 @@ namespace ECommerce.API.Controllers {
     public class OrderController : ControllerBase {
         private readonly OrderService _orderService;
         private readonly IMapper _mapper;
-
         public OrderController(OrderService orderService, IMapper mapper) {
             _orderService = orderService;
             _mapper = mapper;
@@ -36,9 +37,11 @@ namespace ECommerce.API.Controllers {
 
                 var orderDTOs = _mapper.Map<IEnumerable<OrderDTO>>(orders);
                 return Ok(orderDTOs);
-            } catch (UserNotFoundException ex) {
+            } 
+            catch (UserNotFoundException ex) {
                 return StatusCode(404, ex.Message);
-            } catch (Exception ex) {
+            } 
+            catch (Exception ex) {
                 return StatusCode(500, $"An error occurred while retrieving orders: {ex.Message}");
             }
         }
@@ -70,16 +73,51 @@ namespace ECommerce.API.Controllers {
 
                 var orderDTO = _mapper.Map<OrderDTO>(order);
                 return StatusCode(201, orderDTO);
-            } catch (UserNotFoundException ex) {
+            } 
+            catch (UserNotFoundException ex) {
                 return StatusCode(404, ex.Message);
-            } catch (InvalidPaymentMethodException ex) {
+            } 
+            catch (InvalidPaymentMethodException ex) {
                 return StatusCode(400, ex.Message);
-            } catch (EmptyCartException ex) {
+            } 
+            catch (EmptyCartException ex) {
                 return StatusCode(400, ex.Message);
-            } catch (InsufficientStockException ex) {
+            } 
+            catch (InsufficientStockException ex) {
                 return StatusCode(400, ex.Message);
-            } catch (Exception ex) {
+            } 
+            catch (Exception ex) {
                 return StatusCode(500, $"An error occurred while creating the order: {ex.Message}");
+            }
+        }
+
+        [Authorize(Roles = "Admin")]
+        [HttpPut("{id}/status")]
+        public async Task<ActionResult<OrderDTO>> UpdateOrderStatus(int id, [FromBody] OrderStatusUpdateDTO orderStatusUpdateDTO) {
+            try {
+                if (orderStatusUpdateDTO == null)
+                    return BadRequest("Order status data is required.");
+                if (id <= 0)
+                    return BadRequest("Invalid order ID.");
+                if (orderStatusUpdateDTO.OrderStatusId <= 0)
+                    return BadRequest("Invalid order status ID.");
+
+                var updatedOrder = await _orderService.UpdateOrderStatusAsync(id, orderStatusUpdateDTO.OrderStatusId);
+                if (updatedOrder == null) {
+                    return NotFound($"Order with ID {id} not found.");
+                }
+
+                var orderDTO = _mapper.Map<OrderDTO>(updatedOrder);
+                return Ok(orderDTO);
+            } 
+            catch (OrderNotFoundException ex) {
+                return StatusCode(404, ex.Message);
+            } 
+            catch (InvalidOrderStatusException ex) {
+                return StatusCode(400, ex.Message);
+            } 
+            catch (Exception ex) {
+                return StatusCode(500, $"An error occurred while updating the order status: {ex.Message}");
             }
         }
     }

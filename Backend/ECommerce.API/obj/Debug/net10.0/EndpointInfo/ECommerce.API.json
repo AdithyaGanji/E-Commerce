@@ -13,7 +13,7 @@
     }
   ],
   "paths": {
-    "/api/carts": {
+    "/api/cart": {
       "get": {
         "tags": [
           "Cart"
@@ -40,7 +40,9 @@
             }
           }
         }
-      },
+      }
+    },
+    "/api/cart/items": {
       "post": {
         "tags": [
           "Cart"
@@ -89,14 +91,14 @@
         }
       }
     },
-    "/api/carts/{cartItemId}": {
+    "/api/cart/items/{id}": {
       "put": {
         "tags": [
           "Cart"
         ],
         "parameters": [
           {
-            "name": "cartItemId",
+            "name": "id",
             "in": "path",
             "required": true,
             "schema": {
@@ -158,7 +160,7 @@
         ],
         "parameters": [
           {
-            "name": "cartItemId",
+            "name": "id",
             "in": "path",
             "required": true,
             "schema": {
@@ -479,10 +481,83 @@
         }
       }
     },
+    "/api/orders/{id}/status": {
+      "post": {
+        "tags": [
+          "Order"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrderStatusUpdateDTO"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrderStatusUpdateDTO"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrderStatusUpdateDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderDTO"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderDTO"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderDTO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/products": {
       "get": {
         "tags": [
           "Product"
+        ],
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
         "responses": {
           "200": {
@@ -1034,6 +1109,19 @@
           }
         }
       },
+      "OrderStatusUpdateDTO": {
+        "type": "object",
+        "properties": {
+          "orderStatusId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
       "ProductCreateDTO": {
         "required": [
           "name",
@@ -1075,6 +1163,12 @@
               "string"
             ],
             "format": "int32"
+          },
+          "imageURL": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -1120,6 +1214,12 @@
           },
           "categoryName": {
             "type": "string"
+          },
+          "imageURL": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -1164,6 +1264,12 @@
               "string"
             ],
             "format": "int32"
+          },
+          "imageURL": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },

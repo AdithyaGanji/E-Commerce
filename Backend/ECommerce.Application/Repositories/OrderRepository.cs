@@ -54,5 +54,19 @@ namespace ECommerce.Application.Repositories {
             _db.Orders.Update(order);
             await _db.SaveChangesAsync();
         }
+
+        // --- ORDER STATUS OPERATIONS ---
+        public async Task<bool> DoesOrderStatusExistAsync(int statusId) {
+            return await _db.OrderStatuses.AnyAsync(s => s.Id == statusId);
+        }
+        public async Task UpdateOrderStatusAsync(int orderId, int newStatusId) {
+            var order = await _db.Orders.FindAsync(orderId);
+            if (order != null) {
+                order.OrderStatusId = newStatusId;
+
+                _db.Orders.Update(order);
+                await _db.SaveChangesAsync();
+            }
+        }
     }
 }

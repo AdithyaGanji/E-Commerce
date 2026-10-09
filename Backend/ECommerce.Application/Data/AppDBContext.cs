@@ -43,7 +43,8 @@ namespace ECommerce.Application.Data {
             modelBuilder.Entity<PaymentMethod>().HasData(
                 new PaymentMethod { Id = 1, Name = "Credit Card" },
                 new PaymentMethod { Id = 2, Name = "Debit Card" },
-                new PaymentMethod { Id = 3, Name = "Net Banking" }
+                new PaymentMethod { Id = 3, Name = "Net Banking" },
+                new PaymentMethod { Id = 4, Name = "Cash on Delivery" }
             );
 
             modelBuilder.Entity<User>()

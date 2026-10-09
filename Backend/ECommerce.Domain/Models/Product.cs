@@ -24,5 +24,6 @@ namespace ECommerce.Domain.Models {
         public required int CategoryId { get; set; }
 
         public Category? Category { get; set; }
+        public string? ImageURL { get; set; }
     }
 }

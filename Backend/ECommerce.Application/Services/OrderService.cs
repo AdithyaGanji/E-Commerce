@@ -1,6 +1,8 @@
 ﻿using ECommerce.Application.DTOs.Order;
 using ECommerce.Application.DTOs.OrderItem;
 using ECommerce.Application.Exceptions;
+using ECommerce.Application.Exceptions.NotFound;
+using ECommerce.Application.Exceptions.Validations;
 using ECommerce.Application.Repositories;
 using ECommerce.Domain.Models;
 using System;
@@ -28,6 +30,15 @@ namespace ECommerce.Application.Services {
             }
 
             return await _orderRepository.GetAllOrdersAsync(userId);
+        }
+
+        public async Task<Order?> GetOrderByIdAsync(int orderId) {
+            var existingOrder = await _orderRepository.GetOrderByIdAsync(orderId);
+            if (existingOrder == null) {
+                throw new OrderNotFoundException($"Order with ID {orderId} not found.");
+            }
+
+            return existingOrder;
         }
 
         public async Task<Order?> CreateOrderAsync(int userId, OrderCreateDTO orderCreateDTO) {
@@ -85,6 +96,22 @@ namespace ECommerce.Application.Services {
 
             var orderWithOrderStatus = await _orderRepository.GetOrderByIdAsync(order.Id);
             return orderWithOrderStatus;
+        }
+
+        public async Task<Order?> UpdateOrderStatusAsync(int orderId, int newStatusId) {
+            var existingOrder = await _orderRepository.GetOrderByIdAsync(orderId);
+            if (existingOrder == null) {
+                throw new OrderNotFoundException($"Order with ID {orderId} not found.");
+            }
+
+            if (!await _orderRepository.DoesOrderStatusExistAsync(newStatusId)) {
+                throw new InvalidOrderStatusException($"Order status with ID {newStatusId} does not exist.");
+            }
+
+            await _orderRepository.UpdateOrderStatusAsync(orderId, newStatusId);
+
+            var updatedOrder = await _orderRepository.GetOrderByIdAsync(orderId);
+            return updatedOrder;
         }
     }
 }

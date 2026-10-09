@@ -9,5 +9,6 @@ namespace ECommerce.Application.DTOs.Products {
         public required decimal Price { get; set; }
         public required int StockQuantity { get; set; }
         public required int CategoryId { get; set; }
+        public string? ImageURL { get; set; }
     }
 }
