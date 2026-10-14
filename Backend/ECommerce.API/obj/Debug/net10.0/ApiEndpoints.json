@@ -1,5 +1,57 @@
 [
   {
+    "ContainingType": "ECommerce.API.Controllers.UserController",
+    "Method": "LoginUser",
+    "RelativePath": "api/auth/login",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userLoginDTO",
+        "Type": "ECommerce.Application.DTOs.User.UserLoginDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "ECommerce.Application.DTOs.User.UserLoginResponseDTO",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "ECommerce.API.Controllers.UserController",
+    "Method": "RegisterUser",
+    "RelativePath": "api/auth/register",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userRegisterDTO",
+        "Type": "ECommerce.Application.DTOs.User.UserRegisterDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "ECommerce.Application.DTOs.User.UserRegisterResponseDTO",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
     "ContainingType": "ECommerce.API.Controllers.CartController",
     "Method": "GetCartByUserId",
     "RelativePath": "api/cart",
@@ -261,7 +313,7 @@
     "ContainingType": "ECommerce.API.Controllers.OrderController",
     "Method": "UpdateOrderStatus",
     "RelativePath": "api/orders/{id}/status",
-    "HttpMethod": "POST",
+    "HttpMethod": "PUT",
     "IsController": true,
     "Order": 0,
     "Parameters": [
@@ -412,57 +464,5 @@
       }
     ],
     "ReturnTypes": []
-  },
-  {
-    "ContainingType": "ECommerce.API.Controllers.UserController",
-    "Method": "LoginUser",
-    "RelativePath": "api/users/login",
-    "HttpMethod": "POST",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "userLoginDTO",
-        "Type": "ECommerce.Application.DTOs.User.UserLoginDTO",
-        "IsRequired": true
-      }
-    ],
-    "ReturnTypes": [
-      {
-        "Type": "ECommerce.Application.DTOs.User.UserLoginResponseDTO",
-        "MediaTypes": [
-          "text/plain",
-          "application/json",
-          "text/json"
-        ],
-        "StatusCode": 200
-      }
-    ]
-  },
-  {
-    "ContainingType": "ECommerce.API.Controllers.UserController",
-    "Method": "RegisterUser",
-    "RelativePath": "api/users/register",
-    "HttpMethod": "POST",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "userRegisterDTO",
-        "Type": "ECommerce.Application.DTOs.User.UserRegisterDTO",
-        "IsRequired": true
-      }
-    ],
-    "ReturnTypes": [
-      {
-        "Type": "ECommerce.Application.DTOs.User.UserRegisterResponseDTO",
-        "MediaTypes": [
-          "text/plain",
-          "application/json",
-          "text/json"
-        ],
-        "StatusCode": 200
-      }
-    ]
   }
 ]

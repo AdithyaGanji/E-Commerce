@@ -28,7 +28,7 @@
               "RelativeDocumentMoniker": "ECommerce.Application\\Data\\AppDBContext.cs",
               "ToolTip": "C:\\Users\\GanjiAdithya\\source\\repos\\E-Commerce App\\Backend\\ECommerce.Application\\Data\\AppDBContext.cs",
               "RelativeToolTip": "ECommerce.Application\\Data\\AppDBContext.cs",
-              "ViewState": "AgIAACAAAAAAAAAAAAAUwDcAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAB0AAAAAAAAAAAAUwDcAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-10-09T06:45:30.954Z",
               "IsPinned": true,
@@ -45,8 +45,7 @@
               "ViewState": "AgIAAH4AAAAAAAAAAAAAAIkAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-10-09T06:45:21.677Z",
-              "IsPinned": true,
-              "EditorCaption": ""
+              "IsPinned": true
             }
           ]
         }

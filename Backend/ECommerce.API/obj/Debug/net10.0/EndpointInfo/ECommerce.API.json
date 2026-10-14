@@ -482,7 +482,7 @@
       }
     },
     "/api/orders/{id}/status": {
-      "post": {
+      "put": {
         "tags": [
           "Order"
         ],
@@ -770,7 +770,7 @@
         }
       }
     },
-    "/api/users/register": {
+    "/api/auth/register": {
       "post": {
         "tags": [
           "User"
@@ -819,7 +819,7 @@
         }
       }
     },
-    "/api/users/login": {
+    "/api/auth/login": {
       "post": {
         "tags": [
           "User"
