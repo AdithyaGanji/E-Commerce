@@ -32,8 +32,7 @@ builder.Services.AddAuthentication(options => {
 
     options.DefaultChallengeScheme =
         JwtBearerDefaults.AuthenticationScheme;
-})
-.AddJwtBearer(options => {
+}).AddJwtBearer(options => {
     options.TokenValidationParameters = new TokenValidationParameters {
         ValidateIssuer = true,
         ValidateAudience = true,
@@ -49,6 +48,15 @@ builder.Services.AddAuthentication(options => {
             )
         )
     };
+});
+
+builder.Services.AddCors(options => {
+    options.AddPolicy("ReactFrontend", policy => {
+        policy
+            .WithOrigins("http://localhost:5173")
+            .AllowAnyHeader()
+            .AllowAnyMethod();
+    });
 });
 
 // --- REPOSITORIES ---
@@ -127,6 +135,8 @@ if (app.Environment.IsDevelopment()) {
 
 
 app.UseHttpsRedirection();
+
+app.UseCors("ReactFrontend");
 
 app.UseAuthentication();
 
