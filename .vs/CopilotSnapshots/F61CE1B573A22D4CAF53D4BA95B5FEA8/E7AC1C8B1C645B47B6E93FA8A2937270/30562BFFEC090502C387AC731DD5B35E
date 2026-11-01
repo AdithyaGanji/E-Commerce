@@ -1,7 +1,0 @@
-﻿using System;
-
-namespace ECommerce.Application.Exceptions {
-    public class InvalidOrderStatusException : Exception {
-        public InvalidOrderStatusException(string message) : base(message) { }
-    }
-}

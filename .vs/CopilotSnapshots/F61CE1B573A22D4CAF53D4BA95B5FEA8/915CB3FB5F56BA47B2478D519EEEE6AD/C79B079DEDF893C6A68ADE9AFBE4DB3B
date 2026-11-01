@@ -1,9 +1,0 @@
-﻿using System;
-
-namespace ECommerce.Application.Exceptions
-{
-    public class CartItemNotFoundException : ECommerceApplicationException
-    {
-        public CartItemNotFoundException(string message) : base(message) { }
-    }
-}

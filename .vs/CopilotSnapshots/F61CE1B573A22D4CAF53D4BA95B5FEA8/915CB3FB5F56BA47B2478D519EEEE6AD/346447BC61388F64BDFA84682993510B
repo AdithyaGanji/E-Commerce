@@ -1,9 +1,0 @@
-﻿using System;
-
-namespace ECommerce.Application.Exceptions.NotFound
-{
-    public class ProductNotFoundException : ECommerceApplicationException
-    {
-        public ProductNotFoundException(string message) : base(message) { }
-    }
-}

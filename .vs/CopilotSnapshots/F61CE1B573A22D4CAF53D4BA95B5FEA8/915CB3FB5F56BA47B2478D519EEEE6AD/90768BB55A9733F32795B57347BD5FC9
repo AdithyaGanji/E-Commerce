@@ -1,9 +1,0 @@
-﻿using System;
-
-namespace ECommerce.Application.Exceptions
-{
-    public class EmptyCartException : ECommerceApplicationException
-    {
-        public EmptyCartException(string message) : base(message) { }
-    }
-}
