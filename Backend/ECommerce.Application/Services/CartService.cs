@@ -57,6 +57,16 @@ namespace ECommerce.Application.Services {
                 cart = await _repository.CreateCartAsync(userId);
             }
 
+            var existingCartItem = await _repository.GetCartItemByCartIdAndProductIdAsync(
+                cart.Id, existingProduct.Id
+            );
+            if (existingCartItem != null) {
+                existingCartItem.Quantity += cartItemCreateDTO.Quantity;
+                await _repository.UpdateCartItemAsync(existingCartItem);
+
+                return existingCartItem;
+            }
+
             CartItem cartItem = new() {
                 CartId = cart.Id,
                 ProductId = cartItemCreateDTO.ProductId,
@@ -66,7 +76,7 @@ namespace ECommerce.Application.Services {
             return await _repository.AddCartItemAsync(cartItem);
         }
         
-        public async Task<CartItem?> UpdateCartItemAsync(int userId, int cartItemId, CartItemUpdateDTO cartItemUpdateDTO) {
+        public async Task<Cart?> UpdateCartItemAsync(int userId, int cartItemId, CartItemUpdateDTO cartItemUpdateDTO) {
             await ValidateCartAndCartItem(userId, cartItemId);
 
             var cartItem = await _repository.GetCartItemByIdAsync(cartItemId);
@@ -84,18 +94,22 @@ namespace ECommerce.Application.Services {
             cartItem.Quantity = newQuantity;
 
             await _repository.UpdateCartItemAsync(cartItem);
-            return cartItem;
+
+            var cart = await _repository.GetCartByUserIdAsync(userId);
+            return cart;
         }
-        public async Task<bool> DeleteCartItemAsync(int userId, int cartItemId) {
+        public async Task<Cart?> DeleteCartItemAsync(int userId, int cartItemId) {
             await ValidateCartAndCartItem(userId, cartItemId);
 
             var existingCartItem = await _repository.GetCartItemByIdAsync(cartItemId);
             if (existingCartItem == null) {
-                return false;
+                return null;
             }
 
             await _repository.DeleteCartItemAsync(cartItemId);
-            return true;
+
+            var cart = await _repository.GetCartByUserIdAsync(userId);
+            return cart;
         }
 
         // --- HELPERS ---

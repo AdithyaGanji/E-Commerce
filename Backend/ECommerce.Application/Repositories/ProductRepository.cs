@@ -1,4 +1,5 @@
 ﻿using ECommerce.Application.Data;
+using ECommerce.Application.Repositories.Interfaces;
 using ECommerce.Domain.Models;
 using Microsoft.EntityFrameworkCore;
 using System;
@@ -7,12 +8,17 @@ using System.Numerics;
 using System.Text;
 
 namespace ECommerce.Application.Repositories {
-    public class ProductRepository {
+    public class ProductRepository : IProductRepository {
         public readonly AppDBContext _db;
 
         public ProductRepository(AppDBContext db) {
             _db = db;
         }
+
+        public async Task<List<Product>> GetProdcutsForHomepageAsync() {
+            return await _db.Products.Include(p => p.Category).ToListAsync();
+        }
+
         public async Task<List<Product>> GetAllProductsAsync(int? categoryId) {
             var query = _db.Products
                 .Include(p => p.Category)

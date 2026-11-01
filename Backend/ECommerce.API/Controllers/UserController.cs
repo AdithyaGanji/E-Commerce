@@ -1,5 +1,7 @@
 ﻿using AutoMapper;
 using ECommerce.Application.DTOs.User;
+using ECommerce.Application.DTOs.User.RequestDTOs;
+using ECommerce.Application.DTOs.User.ResponseDTOs;
 using ECommerce.Application.Services;
 using ECommerce.Domain.Models;
 using Microsoft.AspNetCore.Mvc;
@@ -61,6 +63,34 @@ namespace ECommerce.API.Controllers {
                 return Ok(userLoginResponse);
             } catch (Exception ex) {
                 return StatusCode(500, $"An error occurred while logging in the user: {ex.Message}");
+            }
+        }
+
+        [HttpPost("logout")]
+        public async Task<ActionResult> LogoutUser([FromBody] UserLogoutDTO userLogoutDTO) {
+            try {
+                if (userLogoutDTO == null || string.IsNullOrEmpty(userLogoutDTO.RefreshToken)) {
+                    return BadRequest("Refresh token is required.");
+                }
+
+                await _service.LogoutUserAsync(userLogoutDTO.RefreshToken);
+                return Ok("User logged out successfully.");
+            } catch (Exception ex) {
+                return StatusCode(500, $"An error occurred while logging out the user: {ex.Message}");
+            }
+        }
+
+        [HttpPost("refresh-jwt")]
+        public async Task<ActionResult<RefreshJWTResponseDTO>> RefreshToken([FromBody] RefreshJWTRequestDTO refreshJWTRequest) {
+            try {
+                if (refreshJWTRequest == null || string.IsNullOrEmpty(refreshJWTRequest.RefreshToken)) {
+                    return BadRequest("Refresh token is required.");
+                }
+
+                var refreshJWTResponse = await _service.RefreshTokenAsync(refreshJWTRequest.RefreshToken);
+                return Ok(refreshJWTResponse);
+            } catch (Exception ex) {
+                return StatusCode(500, $"An error occurred while refreshing the token: {ex.Message}");
             }
         }
     }

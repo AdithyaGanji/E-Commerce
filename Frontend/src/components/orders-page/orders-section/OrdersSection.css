@@ -1,0 +1,75 @@
+.orders-content {
+  width: min(100%, 100rem);
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 4rem 3rem 6rem;
+}
+
+.orders-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.orders-eyebrow {
+  margin: 0 0 0.8rem;
+  color: #4b9aff;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.08rem;
+  text-transform: uppercase;
+}
+
+.orders-heading h1 {
+  margin: 0;
+  font-size: 3.2rem;
+  font-weight: 600;
+}
+
+.orders-count {
+  color: #9a9a9a;
+  font-size: 1.4rem;
+}
+
+.orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.empty-orders {
+  border: 1px solid #292929;
+  border-radius: 1rem;
+  background: #151515;
+}
+
+.empty-orders {
+  padding: 7rem 2rem;
+  text-align: center;
+}
+
+.empty-orders h2 {
+  margin: 0 0 0.8rem;
+  font-size: 2rem;
+}
+
+.empty-orders p {
+  margin: 0;
+  color: #9a9a9a;
+  font-size: 1.5rem;
+}
+
+@media (max-width: 650px) {
+  .orders-content {
+    padding: 3.5rem 1.6rem 5rem;
+  }
+
+  .orders-heading {
+    align-items: start;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+}

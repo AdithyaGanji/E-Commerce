@@ -39,7 +39,6 @@ export default function SignupPage() {
       })
 
       toast.success('Signup successful. Login with your credentials.')
-      console.log('Signup successful:', signupResponse.data)
 
       navigate('/login') // Redirect to login page after successful signup
     } catch (error) {

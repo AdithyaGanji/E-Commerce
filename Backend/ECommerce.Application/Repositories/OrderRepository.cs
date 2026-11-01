@@ -1,4 +1,5 @@
 ﻿using ECommerce.Application.Data;
+using ECommerce.Application.Repositories.Interfaces;
 using ECommerce.Domain.Models;
 using Microsoft.EntityFrameworkCore;
 using System;
@@ -6,7 +7,7 @@ using System.Collections.Generic;
 using System.Text;
 
 namespace ECommerce.Application.Repositories {
-    public class OrderRepository {
+    public class OrderRepository : IOrderRepository {
         private readonly AppDBContext _db;
 
         public OrderRepository(AppDBContext db) {

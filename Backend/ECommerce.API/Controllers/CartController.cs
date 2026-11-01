@@ -82,7 +82,7 @@ namespace ECommerce.API.Controllers {
 
         [Authorize()]
         [HttpPut("items/{id}")]
-        public async Task<ActionResult<ProductDTO>> UpdateCartItem(int id, [FromBody] CartItemUpdateDTO cartItemUpdateDTO) {
+        public async Task<ActionResult<CartDTO>> UpdateCartItem(int id, [FromBody] CartItemUpdateDTO cartItemUpdateDTO) {
             try {
                 var userId = int.Parse(
                     User.FindFirst(ClaimTypes.NameIdentifier)!.Value
@@ -95,12 +95,12 @@ namespace ECommerce.API.Controllers {
                 if (cartItemUpdateDTO.Quantity <= 0)
                     return BadRequest("Quantity must be greater than zero.");
 
-                var cartItem = await _service.UpdateCartItemAsync(userId, id, cartItemUpdateDTO);
-                if (cartItem == null) {
+                var cartResponse = await _service.UpdateCartItemAsync(userId, id, cartItemUpdateDTO);
+                if (cartResponse == null) {
                     return NotFound($"Cart item with ID {id} was not found.");
                 }
 
-                var cartItemDTO = _mapper.Map<CartItemDTO>(cartItem);
+                var cartItemDTO = _mapper.Map<CartDTO>(cartResponse);
                 return Ok(cartItemDTO);
             } catch (UserNotFoundException ex) {
                 return StatusCode(404, ex.Message);
@@ -117,7 +117,7 @@ namespace ECommerce.API.Controllers {
 
         [Authorize()]
         [HttpDelete("items/{id}")]
-        public async Task<ActionResult> DeleteCartItem(int id) {
+        public async Task<ActionResult<CartDTO>> DeleteCartItem(int id) {
             try {
                 var userId = int.Parse(
                     User.FindFirst(ClaimTypes.NameIdentifier)!.Value
@@ -126,12 +126,13 @@ namespace ECommerce.API.Controllers {
                 if (id <= 0)
                     return BadRequest("Invalid cart item ID.");
 
-                bool deleteResult = await _service.DeleteCartItemAsync(userId, id);
-                if (!deleteResult) {
+                var cart = await _service.DeleteCartItemAsync(userId, id);
+                if (cart == null) {
                     return NotFound($"Cart item with ID {id} was not found.");
                 }
 
-                return Ok($"Cart item with ID {id} has been deleted.");
+                var cartDTO = _mapper.Map<CartDTO>(cart);
+                return Ok(cartDTO);
             } catch (UserNotFoundException ex) {
                 return StatusCode(404, ex.Message);
             } catch (CartNotFoundException ex) {

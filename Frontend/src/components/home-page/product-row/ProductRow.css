@@ -1,0 +1,117 @@
+.product-row {
+  display: grid;
+  grid-auto-columns: minmax(20rem, 1fr);
+  grid-auto-flow: column;
+  gap: 1.8rem;
+  overflow-x: auto;
+  padding: 0 0 1.2rem;
+  scrollbar-color: #3c3c3c transparent;
+}
+
+.product-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #292929;
+  border-radius: 1rem;
+  background: #151515;
+}
+
+.product-image-wrapper {
+  position: relative;
+  height: 20rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.2rem;
+  background: #101010;
+}
+
+.out-of-stock-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.62);
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.product-card-content {
+  padding: 1.5rem;
+}
+
+.product-card h2 {
+  min-height: 2rem;
+  margin: 0;
+  overflow: hidden;
+  color: #f4f7ff;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.product-price {
+  margin: 0.4rem 0 1.4rem;
+  color: #4b9aff;
+  font-size: 1.7rem;
+  font-weight: 600;
+}
+
+.add-to-cart-button {
+  width: 100%;
+  height: 3.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 0.6rem;
+  color: #fff;
+  background: #125dcc;
+  font: inherit;
+  font-size: 1.3rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add-to-cart-button:hover {
+  background: #1d70df;
+}
+
+.add-to-cart-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.add-to-cart-spinner {
+  width: 1.6rem;
+  height: 1.6rem;
+  display: inline-block;
+  box-sizing: border-box;
+  border: 0.2rem solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: add-to-cart-spinner-rotation 0.8s linear infinite;
+}
+
+@keyframes add-to-cart-spinner-rotation {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 650px) {
+  .product-row {
+    grid-auto-columns: minmax(18rem, 72vw);
+  }
+}

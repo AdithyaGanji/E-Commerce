@@ -9,13 +9,55 @@
     "Parameters": [
       {
         "Name": "userLoginDTO",
-        "Type": "ECommerce.Application.DTOs.User.UserLoginDTO",
+        "Type": "ECommerce.Application.DTOs.User.RequestDTOs.UserLoginDTO",
         "IsRequired": true
       }
     ],
     "ReturnTypes": [
       {
         "Type": "ECommerce.Application.DTOs.User.UserLoginResponseDTO",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "ECommerce.API.Controllers.UserController",
+    "Method": "LogoutUser",
+    "RelativePath": "api/auth/logout",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userLogoutDTO",
+        "Type": "ECommerce.Application.DTOs.User.RequestDTOs.UserLogoutDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ECommerce.API.Controllers.UserController",
+    "Method": "RefreshToken",
+    "RelativePath": "api/auth/refresh-jwt",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "refreshJWTRequest",
+        "Type": "ECommerce.Application.DTOs.User.RequestDTOs.RefreshJWTRequestDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "ECommerce.Application.DTOs.User.ResponseDTOs.RefreshJWTResponseDTO",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -35,7 +77,7 @@
     "Parameters": [
       {
         "Name": "userRegisterDTO",
-        "Type": "ECommerce.Application.DTOs.User.UserRegisterDTO",
+        "Type": "ECommerce.Application.DTOs.User.RequestDTOs.UserRegisterDTO",
         "IsRequired": true
       }
     ],
@@ -118,7 +160,7 @@
     ],
     "ReturnTypes": [
       {
-        "Type": "ECommerce.Application.DTOs.Products.ProductDTO",
+        "Type": "ECommerce.Application.DTOs.Cart.CartDTO",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -142,7 +184,17 @@
         "IsRequired": true
       }
     ],
-    "ReturnTypes": []
+    "ReturnTypes": [
+      {
+        "Type": "ECommerce.Application.DTOs.Cart.CartDTO",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
   },
   {
     "ContainingType": "ECommerce.API.Controllers.CategoryController",
@@ -464,5 +516,25 @@
       }
     ],
     "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ECommerce.API.Controllers.ProductController",
+    "Method": "GetProductsForHomepage",
+    "RelativePath": "api/products/homepage",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[ECommerce.Application.DTOs.Products.ProductDTO, ECommerce.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
   }
 ]

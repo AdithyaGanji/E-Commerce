@@ -1,13 +1,25 @@
 import axios from "axios";
 
+export let api
+
 const config = {
   baseURL: "https://localhost:7094/api/"
 }
-if (localStorage.getItem('user')) {
-  const user = JSON.parse(localStorage.getItem('user'))
+if (localStorage.getItem('jwt')) {
+  const jwt = localStorage.getItem('jwt')
   config.headers = {
-    'Authorization': `Bearer ${user.token}`
+    'Authorization': `Bearer ${jwt}`
   }
 }
+api = axios.create(config)
 
-export const api = axios.create(config)
+export function setNewJWT(newJWT) {
+  const newConfig = {
+    baseURL: "https://localhost:7094/api/",
+    headers: {
+      'Authorization': `Bearer ${newJWT}`
+    }
+  }
+
+  api = axios.create(newConfig)
+}

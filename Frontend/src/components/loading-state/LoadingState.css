@@ -1,0 +1,29 @@
+.loading-state {
+  min-height: 30rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  color: #9a9a9a;
+}
+
+.loading-state p {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.loading-spinner {
+  width: 2rem;
+  height: 2rem;
+  box-sizing: border-box;
+  border: 0.2rem solid #343434;
+  border-top-color: #4b9aff;
+  border-radius: 50%;
+  animation: loading-spinner-rotation 0.8s linear infinite;
+}
+
+@keyframes loading-spinner-rotation {
+  to {
+    transform: rotate(360deg);
+  }
+}

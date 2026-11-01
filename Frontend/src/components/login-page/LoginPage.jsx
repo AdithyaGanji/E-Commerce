@@ -10,7 +10,7 @@ import eyeOffIcon from '../../assets/eye-off.svg'
 import toast from 'react-hot-toast'
 
 export default function LoginPage() {
-  const { setUser } = useContext(UserContext) // Access setUser from UserContext
+  const { setUser } = useContext(UserContext)
 
   const navigate = useNavigate()
 
@@ -32,9 +32,14 @@ export default function LoginPage() {
 
       setUser(loginResponse.data)
 
-      localStorage.setItem('user', JSON.stringify(loginResponse.data))
+      localStorage.setItem(
+        'jwt', loginResponse.data.jwt
+      )
+      localStorage.setItem(
+        'refreshToken', loginResponse.data.refreshToken
+      )
 
-      api.defaults.headers.common['Authorization'] = `Bearer ${loginResponse.data.token}`
+      api.defaults.headers.common['Authorization'] = `Bearer ${loginResponse.data.jwt}`
       
       toast.success('Login successful!')
       navigate('/')

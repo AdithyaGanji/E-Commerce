@@ -4,20 +4,61 @@ import { Toaster } from 'react-hot-toast'
 import HomePage from './components/home-page/HomePage'
 import LoginPage from './components/login-page/LoginPage'
 import SignupPage from './components/signup-page/SignupPage'
+import CartPage from './components/cart-page/CartPage'
+import OrdersPage from './components/orders-page/OrdersPage'
 import PrivateRoute from './routes/PrivateRoute'
+import PublicRoute from './routes/PublicRoute'
 
 function App() {
   return (
     <>
       <Router>
         <Routes>
-          <Route path="/" element={
-            <PrivateRoute>
-              <HomePage />
-            </PrivateRoute>
-          } />
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/register" element={<SignupPage />} />
+          {/* Public pages */}
+          <Route 
+            path="/login"
+            element={
+              <PublicRoute>
+                <LoginPage /> 
+              </PublicRoute>
+            }
+          />
+          <Route 
+            path="/register"
+            element={
+              <PublicRoute>
+                <SignupPage />
+              </PublicRoute>
+            }
+          />
+
+          {/* Private pages */}
+          <Route 
+            path="/"
+            element={
+              <PrivateRoute>
+                <HomePage />
+              </PrivateRoute>
+            }
+          />
+
+          <Route 
+            path="/cart"
+            element={
+              <PrivateRoute>
+                <CartPage />
+              </PrivateRoute>
+            }
+          />
+
+          <Route 
+            path="/orders"
+            element={
+              <PrivateRoute>
+                <OrdersPage />
+              </PrivateRoute>
+            }
+          />
         </Routes>
       </Router>
     

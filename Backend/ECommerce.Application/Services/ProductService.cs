@@ -16,6 +16,10 @@ namespace ECommerce.Application.Services {
             _categoryRepository = categoryRepository;
         }
 
+        public async Task<List<Product>> GetProdcutsForHomepageAsync() {
+            return await _productRepository.GetProdcutsForHomepageAsync();
+        }
+
         public async Task<List<Product>> GetAllProductsAsync(string? category) {
             int? categoryId = null;
             if (!string.IsNullOrEmpty(category))

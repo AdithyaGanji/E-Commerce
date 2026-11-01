@@ -1,0 +1,154 @@
+.cart-summary {
+  padding: 2rem;
+  border: 1px solid #292929;
+  border-radius: 1rem;
+  background: #151515;
+}
+
+.cart-summary h2 {
+  margin: 0 -2rem 2rem;
+  padding: 0 2rem 1.6rem;
+  border-bottom: 1px solid #292929;
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.checkout-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.checkout-form label {
+  color: #d4d4d4;
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+
+.checkout-form textarea,
+.checkout-form select {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #383838;
+  border-radius: 0.6rem;
+  color: #f4f7ff;
+  background: #101010;
+  font: inherit;
+  font-size: 1.3rem;
+  outline: none;
+}
+
+#shipping-address {
+  margin-bottom: .75rem;
+}
+
+.select-wrapper {
+  position: relative;
+}
+
+.select-wrapper::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 1.2rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-right: 0.2rem solid #9a9a9a;
+  border-bottom: 0.2rem solid #9a9a9a;
+  transform: translateY(-65%) rotate(45deg);
+  pointer-events: none;
+}
+
+.checkout-form textarea {
+  min-height: 8rem;
+  resize: vertical;
+  padding: 1rem;
+}
+
+.checkout-form select {
+  height: 4rem;
+  padding: 0 3.5rem 0 1rem;
+  appearance: none;
+}
+
+.checkout-form textarea::placeholder {
+  color: #777;
+}
+
+.checkout-form textarea:focus,
+.checkout-form select:focus {
+  border-color: #4b9aff;
+}
+
+.checkout-form .summary-row {
+  margin-top: 1.6rem;
+}
+
+.checkout-form .summary-first {
+  border-top: 1px solid #292929;
+}
+
+.checkout-form .summary-total {
+  margin-top: 0;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 0;
+  color: #9a9a9a;
+  font-size: 1.4rem;
+}
+
+.items-div {
+  padding: 2rem 0 .25rem;
+}
+
+.summary-total {
+  border-bottom: 0;
+  color: #f4f7ff;
+  font-size: 1.7rem;
+  font-weight: 600;
+}
+
+.checkout-button {
+  width: 100%;
+  height: 4rem;
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 0.6rem;
+  color: #fff;
+  background: #125dcc;
+  font: inherit;
+  font-size: 1.4rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.checkout-button:hover:not(:disabled) {
+  background: #1d70df;
+}
+
+.checkout-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.checkout-spinner {
+  width: 1.7rem;
+  height: 1.7rem;
+  box-sizing: border-box;
+  border: 0.2rem solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: checkout-spinner-rotation 0.8s linear infinite;
+}
+
+@keyframes checkout-spinner-rotation {
+  to {
+    transform: rotate(360deg);
+  }
+}

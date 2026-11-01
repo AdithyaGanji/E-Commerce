@@ -18,6 +18,18 @@ namespace ECommerce.API.Controllers {
             _mapper = mapper;
         }
 
+        [HttpGet("homepage")]
+        public async Task<ActionResult<IEnumerable<ProductDTO>>> GetProductsForHomepage() {
+            try {
+                var products = await _service.GetProdcutsForHomepageAsync();
+                var productDTOs = _mapper.Map<IEnumerable<ProductDTO>>(products);
+
+                return Ok(productDTOs);
+            } catch (Exception ex) {
+                return StatusCode(500, $"An error occurred while retrieving products: {ex.Message}");
+            }
+        }
+
         [HttpGet]
         public async Task<ActionResult<IEnumerable<ProductDTO>>> GetAllProducts([FromQuery] string? category = null) {
             try {

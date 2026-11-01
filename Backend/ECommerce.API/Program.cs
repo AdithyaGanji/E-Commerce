@@ -1,3 +1,4 @@
+using ECommerce.API.Middlewares;
 using ECommerce.Application.Data;
 using ECommerce.Application.DTOs.Cart;
 using ECommerce.Application.DTOs.CartItem;
@@ -6,6 +7,7 @@ using ECommerce.Application.DTOs.Order;
 using ECommerce.Application.DTOs.OrderItem;
 using ECommerce.Application.DTOs.Products;
 using ECommerce.Application.DTOs.User;
+using ECommerce.Application.DTOs.User.ResponseDTOs;
 using ECommerce.Application.Repositories;
 using ECommerce.Application.Services;
 using ECommerce.Domain.Models;
@@ -39,6 +41,8 @@ builder.Services.AddAuthentication(options => {
         ValidateLifetime = true,
         ValidateIssuerSigningKey = true,
 
+        ClockSkew = TimeSpan.Zero,
+
         ValidIssuer = builder.Configuration["Jwt:Issuer"],
         ValidAudience = builder.Configuration["Jwt:Audience"],
 
@@ -66,6 +70,7 @@ builder.Services.AddScoped<UserRepository>();
 builder.Services.AddScoped<CartRepository>();
 builder.Services.AddScoped<OrderRepository>();
 builder.Services.AddScoped<PaymentMethodRepository>();
+builder.Services.AddScoped<RefreshTokenRepository>();
 
 // --- SERVICES ---
 builder.Services.AddScoped<ProductService>();
@@ -101,8 +106,8 @@ builder.Services.AddAutoMapper(o => {
     o.CreateMap<Cart, CartDTO>();
     o.CreateMap<CartItem, CartItemDTO>()
        .ForMember(
-            dest => dest.ProductName,
-            opt => opt.MapFrom(src => src.Product!.Name)
+            dest => dest.Product,
+            opt => opt.MapFrom(src => src.Product)
         );
 
     o.CreateMap<Order, OrderDTO>()
@@ -122,6 +127,10 @@ builder.Services.AddAutoMapper(o => {
         .ForMember(
             dest => dest.ProductName,
             src => src.MapFrom(src => src.Product!.Name)
+        )
+        .ForMember(
+            dest => dest.ImageURL,
+            src => src.MapFrom(src => src.Product!.ImageURL)
         );
 });
 
@@ -137,6 +146,8 @@ if (app.Environment.IsDevelopment()) {
 app.UseHttpsRedirection();
 
 app.UseCors("ReactFrontend");
+
+app.UseMiddleware<DecryptAndValidateJWT>();
 
 app.UseAuthentication();
 

@@ -14,6 +14,7 @@
           "Microsoft.AspNetCore.Authentication.JwtBearer": "10.0.12",
           "Microsoft.AspNetCore.OpenApi": "10.0.12",
           "Microsoft.EntityFrameworkCore.Design": "10.0.12",
+          "Microsoft.IdentityModel.JsonWebTokens": "8.19.2",
           "Scalar.AspNetCore": "2.17.13"
         },
         "runtime": {
@@ -868,7 +869,8 @@
           "BCrypt.Net-Next": "4.2.0",
           "ECommerce.Domain": "1.0.0",
           "Microsoft.EntityFrameworkCore": "10.0.12",
-          "Microsoft.EntityFrameworkCore.SqlServer": "10.0.12"
+          "Microsoft.EntityFrameworkCore.SqlServer": "10.0.12",
+          "Microsoft.IdentityModel.JsonWebTokens": "8.19.2"
         },
         "runtime": {
           "ECommerce.Application.dll": {

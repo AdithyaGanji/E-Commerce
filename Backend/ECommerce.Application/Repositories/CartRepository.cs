@@ -1,5 +1,6 @@
 ﻿using ECommerce.Application.Data;
 using ECommerce.Application.DTOs.CartItem;
+using ECommerce.Application.Repositories.Interfaces;
 using ECommerce.Domain.Models;
 using Microsoft.EntityFrameworkCore;
 using System;
@@ -7,7 +8,7 @@ using System.Collections.Generic;
 using System.Text;
 
 namespace ECommerce.Application.Repositories {
-    public class CartRepository {
+    public class CartRepository : ICartRepository {
         public readonly AppDBContext _db;
 
         public CartRepository(AppDBContext db) {
@@ -46,7 +47,14 @@ namespace ECommerce.Application.Repositories {
 
         // --- CART ITEM OPERATIONS ---
         public async Task<CartItem?> GetCartItemByIdAsync(int cartItemId) {
-            return await _db.CartItems.Include(ci => ci.Product).FirstOrDefaultAsync(ci => ci.Id == cartItemId);
+            return await _db.CartItems
+                .Include(ci => ci.Product)
+                .FirstOrDefaultAsync(ci => ci.Id == cartItemId);
+        }
+        public async Task<CartItem?> GetCartItemByCartIdAndProductIdAsync(int cartId, int productId) {
+            return await _db.CartItems
+                .Include(ci => ci.Product)
+                .FirstOrDefaultAsync(ci => ci.CartId == cartId && ci.ProductId == productId);
         }
 
         public async Task<CartItem?> AddCartItemAsync(CartItem cartItem) {

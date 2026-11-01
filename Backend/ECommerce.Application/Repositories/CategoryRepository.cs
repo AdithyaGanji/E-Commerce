@@ -1,4 +1,5 @@
 ﻿using ECommerce.Application.Data;
+using ECommerce.Application.Repositories.Interfaces;
 using ECommerce.Domain.Models;
 using Microsoft.EntityFrameworkCore;
 using System;
@@ -7,7 +8,7 @@ using System.Numerics;
 using System.Text;
 
 namespace ECommerce.Application.Repositories {
-    public class CategoryRepository {
+    public class CategoryRepository : ICategoryRepository {
         public readonly AppDBContext _db;
 
         public CategoryRepository(AppDBContext db) {
