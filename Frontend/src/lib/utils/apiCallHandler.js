@@ -2,7 +2,7 @@ import axios from 'axios';
 import { setNewJWT } from '../axios';
 
 const refreshAPI = axios.create({
-  baseURL: 'https://localhost:7094/api/auth/refresh-jwt',
+  baseURL: 'https://localhost:7000/api/auth/refresh-jwt',
 });
 
 export async function executeApiCall(apiCall) {

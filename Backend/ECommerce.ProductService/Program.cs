@@ -1,6 +1,7 @@
 using ECommerce.ProductService.Data;
 using ECommerce.ProductService.DTOs.Category;
 using ECommerce.ProductService.DTOs.Product;
+using ECommerce.ProductService.Middlewares;
 using ECommerce.ProductService.Models;
 using ECommerce.ProductService.Repositories.Classes;
 using ECommerce.ProductService.Services;
@@ -81,6 +82,8 @@ if (app.Environment.IsDevelopment()) {
 }
 
 app.UseHttpsRedirection();
+
+app.UseMiddleware<DecryptAndValidateJWT>();
 
 app.UseAuthentication();
 

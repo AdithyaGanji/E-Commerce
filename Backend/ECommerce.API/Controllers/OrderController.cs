@@ -5,7 +5,6 @@ using ECommerce.Application.Exceptions.Validations;
 using ECommerce.Application.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.SignalR;
 using System.Security.Claims;
 
 namespace ECommerce.API.Controllers {

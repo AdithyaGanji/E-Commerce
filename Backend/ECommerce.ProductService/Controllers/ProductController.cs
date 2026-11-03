@@ -5,18 +5,24 @@ using ECommerce.ProductService.DTOs.Product;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-using ProductServiceCLass = ECommerce.ProductService.Services.ProductService;
+using ProductServiceClass = ECommerce.ProductService.Services.ProductService;
 
 namespace ECommerce.ProductService.Controllers {
     [ApiController]
     [Route("api/products")]
     public class ProductController : ControllerBase {
-        private readonly ProductServiceCLass _service;
+        private readonly ProductServiceClass _service;
         private readonly IMapper _mapper;
+        private readonly IConfiguration _configuration;
 
-        public ProductController(ProductServiceCLass service, IMapper mapper) {
+        public ProductController(
+            ProductServiceClass service,
+            IMapper mapper,
+            IConfiguration configuration
+        ) {
             _service = service;
             _mapper = mapper;
+            _configuration = configuration;
         }
 
         [HttpGet("homepage")]
@@ -114,6 +120,41 @@ namespace ECommerce.ProductService.Controllers {
                 return Ok(productDTO);
             } catch (Exception ex) {
                 return StatusCode(500, $"An error occurred while updating the product: {ex.Message}");
+            }
+        }
+
+        [HttpPut("{id}/stock/reduce")]
+        public async Task<ActionResult> ReduceProductStock(int id, [FromBody] ProductStockReduceDTO productDTO) {
+            try {
+                var apiKey = Request.Headers["API_KEY"]!.ToString();
+                var expectedApiKey = _configuration["ServiceAuthentication:ApiKey"];
+
+                if (apiKey != expectedApiKey) {
+                    return Unauthorized("Missing or invalid Authorization header.");
+                }
+
+                if (id <= 0)
+                    return BadRequest("Invalid product ID.");
+
+                if (productDTO == null || productDTO.Quantity <= 0) {
+                    return BadRequest("Stock quantity must be a positive integer.");
+                }
+
+                var existingProduct = await _service.GetProductByIdAsync(id);
+                if (existingProduct == null) {
+                    return NotFound($"Product with ID {id} was not found.");
+                }
+
+                if (productDTO.Quantity > existingProduct.StockQuantity) {
+                    return BadRequest("Cannot reduce stock below zero.");
+                }
+
+                existingProduct.StockQuantity -= productDTO.Quantity;
+
+                await _service.UpdateProductAsync(existingProduct);
+                return NoContent();
+            } catch (Exception ex) {
+                return StatusCode(500, $"An error occurred while reducing the stock: {ex.Message}");
             }
         }
 
