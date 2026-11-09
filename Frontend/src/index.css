@@ -3,6 +3,8 @@
 html {
     font-size: 62.5%;
     font-family: 'Inter', sans-serif;
+    scrollbar-width: thin;
+    scroll-behavior: smooth;
 }
 
 body {

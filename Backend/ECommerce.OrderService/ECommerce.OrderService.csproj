@@ -25,4 +25,8 @@
 		<Folder Include="Controllers\" />
 	</ItemGroup>
 
+	<ItemGroup>
+	  <ProjectReference Include="..\ECommerce.Gateway\ECommerce.Gateway.csproj" />
+	</ItemGroup>
+
 </Project>
