@@ -32,7 +32,7 @@ export default function SignupPage() {
     setIsSigningUp(true)
 
     try {
-      const signupResponse = await api.post('auth/register', {
+      await api.post('auth/register', {
         name,
         email,
         password

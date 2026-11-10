@@ -1,42 +1,34 @@
-import { useState } from 'react'
-import { api } from '../../../lib/axios'
-import { executeApiCall } from '../../../lib/utils/APICallHandler'
+import { useState, useContext } from 'react'
+import { CartServiceContext } from '../../../context/services/cart-service/CartServiceContext'
 import deleteIcon from '../../../assets/delete.svg'
 import './CartItem.css'
 
 export default function CartItem({ item, setCart, isCheckingOut }) {
+  const cartService = useContext(CartServiceContext)
   const [isRemovingItem, setIsRemovingItem] = useState(false)
 
   const [quantity, setQuantity] = useState(item.quantity)
-  const {product} = item
+  const { product } = item
 
   async function handleIncrementQuantity() {
     try {
-      const cartResponse = await executeApiCall(() => 
-        api.put(`cart/items/${item.id}`, {
-          quantity: quantity + 1
-        })
-      )
+      const updatedCart = await cartService.updateItemQuantity(item.id, quantity + 1)
 
-      setCart(cartResponse.data)
+      setCart(updatedCart)
       setQuantity(prevQuantity => prevQuantity + 1)
     } catch (error) {
-      console.log('Error updating cart item quantity:', error.response?.data)
+      console.log('Error updating cart item quantity:', error.response?.data || error)
     }
   }
 
   async function handleDecrementQuantity() {
     try {
-      const cartResponse = await executeApiCall(() => 
-        api.put(`cart/items/${item.id}`, {
-          quantity: quantity - 1
-        })
-      )
+      const updatedCart = await cartService.updateItemQuantity(item.id, quantity - 1)
 
-      setCart(cartResponse.data)
-      setQuantity(prevQuantity => prevQuantity -1)
+      setCart(updatedCart)
+      setQuantity(prevQuantity => prevQuantity - 1)
     } catch (error) {
-      console.log('Error updating cart item quantity:', error.response?.data)
+      console.log('Error updating cart item quantity:', error.response?.data || error)
     }
   }
 
@@ -44,20 +36,18 @@ export default function CartItem({ item, setCart, isCheckingOut }) {
     try {
       setIsRemovingItem(true)
 
-      const cartResponse = await executeApiCall(() => 
-        api.delete(`cart/items/${item.id}`)
-      )
-      
-      setCart(cartResponse.data)
+      const updatedCart = await cartService.removeItem(item.id)
+
+      setCart(updatedCart)
     } catch (error) {
-      console.log('Error deleting cart item:', error.response?.data)
+      console.log('Error deleting cart item:', error.response?.data || error)
     } finally {
       setIsRemovingItem(false)
     }
   }
 
   return (
-    <article 
+    <article
       className={
         (isRemovingItem ? 'cart-item is-removing' : 'cart-item')
         +
@@ -83,7 +73,7 @@ export default function CartItem({ item, setCart, isCheckingOut }) {
       <div className="cart-item-quantity">
         <span>Quantity</span>
         <div className="quantity-control">
-          <button 
+          <button
             type="button"
             aria-label="Decrease quantity"
             onClick={handleDecrementQuantity}
@@ -92,7 +82,7 @@ export default function CartItem({ item, setCart, isCheckingOut }) {
             −
           </button>
           <strong>{quantity}</strong>
-          <button 
+          <button
             type="button"
             aria-label="Increase quantity"
             onClick={handleIncrementQuantity}

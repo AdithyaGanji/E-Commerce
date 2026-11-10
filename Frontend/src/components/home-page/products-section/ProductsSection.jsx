@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react'
-import { api } from '../../../lib/axios'
+import { useEffect, useState, useContext } from 'react'
+import { ProductServiceContext } from '../../../context/services/product-service/ProductServiceContext'
 import ProductRow from '../product-row/ProductRow'
 import LoadingState from '../../loading-state/LoadingState'
 import './ProductsSection.css'
 
 export default function ProductsSection() {
+  const productService = useContext(ProductServiceContext)
   const [isFetching, setIsFetching] = useState(true)
 
   const [products, setProducts] = useState([])
@@ -17,13 +18,12 @@ export default function ProductsSection() {
       try {
         setIsFetching(true)
 
-        const [productsResponse, categoriesResponse] = await Promise.all([
-          api.get('/products/homepage'),
-          api.get('/categories'),
-        ])
+        const
+          { products: productsData, categories: categoriesData }
+            = await productService.getHomePageData()
 
-        setProducts(productsResponse.data)
-        setCategories(categoriesResponse.data)
+        setProducts(productsData)
+        setCategories(categoriesData)
       } catch (error) {
         console.log('Error fetching products:', error)
       } finally {
@@ -32,7 +32,7 @@ export default function ProductsSection() {
     }
 
     fetchProducts()
-  }, [])
+  }, [productService])
 
   const groupedProducts = categories.map((category) => ({
     ...category,
@@ -47,7 +47,7 @@ export default function ProductsSection() {
 
     return category.name === categoryFilter
   })
-  
+
   const filteredProductsLength = filteredCategories.reduce(
     (total, category) => total + category.products.length,
     0
@@ -63,7 +63,7 @@ export default function ProductsSection() {
             <p className="products-eyebrow">Featured collection</p>
             <div className="products-section-actions">
               <div className="category-select-wrapper">
-                <select 
+                <select
                   id="category-filter"
                   onChange={(e) => setCategoryFilter(e.target.value)}
                 >

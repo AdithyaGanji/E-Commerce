@@ -1,7 +1,6 @@
-import { useState } from 'react'
+import { useState, useContext } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { api } from '../../../lib/axios'
-import { executeApiCall } from '../../../lib/utils/APICallHandler'
+import { OrderServiceContext } from '../../../context/services/order-service/OrderServiceContext'
 import './Checkout.css'
 import toast from 'react-hot-toast'
 
@@ -9,6 +8,7 @@ export default function Checkout(
   { itemCount, totalPrice, isCheckingOut, setIsCheckingOut, allowCheckout }
 ) {
   const navigate = useNavigate()
+  const orderService = useContext(OrderServiceContext)
 
   const [shippingAddress, setShippingAddress] = useState('')
   const [paymentMethod, setPaymentMethod] = useState('')
@@ -29,15 +29,13 @@ export default function Checkout(
         paymentMethodId: paymentMethodMappings[paymentMethod],
       }
 
-      await executeApiCall(() => 
-        api.post('orders', requestBody)
-      )
-      
+      await orderService.createOrder(requestBody)
+
       navigate('/orders')
 
       toast.success('Checkout successful! Your order has been placed.')
     } catch (error) {
-      console.log('Error during checkout:', error.response?.data)
+      console.log('Error during checkout:', error.response?.data || error)
     } finally {
       setIsCheckingOut(false)
     }
@@ -50,7 +48,8 @@ export default function Checkout(
         className="checkout-form"
         onSubmit={(event) => {
           event.preventDefault()
-          handleCheckout()}
+          handleCheckout()
+        }
         }
       >
         <label htmlFor="shipping-address">Shipping address</label>
@@ -66,7 +65,7 @@ export default function Checkout(
 
         <label htmlFor="payment-method">Payment method</label>
         <div className="select-wrapper">
-          <select 
+          <select
             id="payment-method"
             name="paymentMethod"
             disabled={isCheckingOut}

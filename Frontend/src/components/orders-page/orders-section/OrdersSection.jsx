@@ -1,41 +1,33 @@
 import { useEffect, useState, useContext } from 'react'
-import { api } from '../../../lib/axios'
-import { executeApiCall } from '../../../lib/utils/APICallHandler'
-import { UserContext } from '../../../context/UserContext'
+import { UserContext } from '../../../context/user-object/UserContext'
+import { OrderServiceContext } from '../../../context/services/order-service/OrderServiceContext'
 import LoadingState from '../../loading-state/LoadingState'
 import Order from '../order/Order'
 import './OrdersSection.css'
 
 export default function OrdersSection() {
   const { user } = useContext(UserContext)
+  const orderService = useContext(OrderServiceContext)
 
   const [orders, setOrders] = useState([])
   const [isFetching, setIsFetching] = useState(true)
 
-  async function fetchOrders() {
+  useEffect(() => {
+    async function fetchOrders() {
       try {
         setIsFetching(true)
-        
-        const response = await executeApiCall(() => 
-          api.get('orders')
-        )
 
-        response.data = response.data.sort(
-          (a, b) => new Date(b.orderDate) - new Date(a.orderDate)
-        )
-
-        setOrders(response.data)
+        const ordersData = await orderService.getOrders()
+        setOrders(ordersData)
       } catch (error) {
-        console.log('Error fetching orders:', error.response?.data)
+        console.log('Error fetching orders:', error.response?.data || error)
       } finally {
         setIsFetching(false)
       }
     }
 
-  useEffect(() => {
-    setOrders([])
     fetchOrders()
-  }, [user?.id])
+  }, [user?.id, orderService])
 
   return isFetching ? (
     <LoadingState message="Loading orders..." />

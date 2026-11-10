@@ -1,7 +1,7 @@
 import './LoginPage.css'
 import { useState, useContext } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { UserContext } from '../../context/UserContext.js'
+import { UserContext } from '../../context/user-object/UserContext.js'
 import { api } from '../../lib/axios'
 import mailIcon from '../../assets/mail.svg'
 import lockIcon from '../../assets/lock.svg'

@@ -1,26 +1,21 @@
-import { useState } from 'react'
-import { api } from '../../../lib/axios'
-import { executeApiCall } from '../../../lib/utils/APICallHandler'
+import { useState, useContext } from 'react'
+import { CartServiceContext } from '../../../context/services/cart-service/CartServiceContext'
 import toast from 'react-hot-toast'
 import './ProductRow.css'
 
 export default function ProductRow({ products }) {
+  const cartService = useContext(CartServiceContext)
   const [addingToCart, setAddingToCart] = useState(null)
 
   async function addProductToCart(productId) {
     try {
       setAddingToCart(productId)
 
-      await executeApiCall(() => 
-        api.post('cart/items', {
-          productId,
-          quantity: 1
-        })
-      )
-      
+      await cartService.addItem(productId, 1)
+
       toast.success('Product added to cart!')
     } catch (error) {
-      console.log('Error adding product to cart:', error.response?.data)
+      console.log('Error adding product to cart:', error.response?.data || error)
       toast.error('Failed to add product to cart. Please try again.')
     } finally {
       setAddingToCart(null)

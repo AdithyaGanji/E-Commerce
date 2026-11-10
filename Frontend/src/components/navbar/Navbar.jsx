@@ -2,7 +2,7 @@
   import { useNavigate } from 'react-router-dom'
   import { toast } from 'react-hot-toast'
   import { api } from '../../lib/axios'
-  import { executeApiCall } from '../../lib/utils/APICallHandler'
+  import { executeApiCall } from '../../lib/utils/apiCallHandler'
   import cartIcon from '../../assets/cart.svg'
   import ordersIcon from '../../assets/orders.svg'
   import logoutIcon from '../../assets/logout.svg'
