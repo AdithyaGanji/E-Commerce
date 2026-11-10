@@ -1,17 +1,23 @@
 import { api } from '../lib/axios'
+import { executeApiCall } from '../lib/utils/apiCallHandler'
 
 export class ProductService {
-  constructor() {
+  constructor(apiCallHandler = executeApiCall) {
     this.api = api
+    this.executeApiCall = apiCallHandler
   }
 
   async getHomePageProducts() {
-    const response = await this.api.get('/products/homepage')
+    const response = await this.executeApiCall(() =>
+      this.api.get('/products/homepage')
+    )
     return response.data
   }
 
   async getCategories() {
-    const response = await this.api.get('/categories')
+    const response = await this.executeApiCall(() =>
+      this.api.get('/categories')
+    )
     return response.data
   }
 
